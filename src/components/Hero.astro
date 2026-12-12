@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import keynoteStage from '../assets/photos/keynote-26-crowd.png';
+import campusGate from '../assets/photos/about-gate-night.png';
+import summitEmblem from '../assets/logos/esummit27-emblem.png';
+import Icon from './Icon.astro';
+import { SUMMIT_INFO } from '../data/summit';
+---
+
+<section
+  id="top"
+  class="relative overflow-hidden bg-bg-dark bg-editorial-grid-dark pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
+>
+  <!-- Subtle ambient radial depth -->
+  <div
+    class="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-brand-orange/12 blur-[140px]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+    <!-- Top Editorial Metadata Rule -->
+    <div
+      data-hero-meta
+      class="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4 text-xs tracking-[0.14em] text-muted uppercase"
+    >
+      <div class="flex items-center gap-3">
+        <span class="inline-block h-2 w-2 rounded-full bg-brand-orange"></span>
+        <span class="font-semibold text-text-light">{SUMMIT_INFO.organiser}</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <span>{SUMMIT_INFO.institution}</span>
+        <span class="font-semibold text-brand-orange">{SUMMIT_INFO.datesShort}</span>
+      </div>
+    </div>
+
+    <!-- Main Asymmetric Grid -->
+    <div class="mt-10 grid grid-cols-1 items-end gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+      <!-- Left: Editorial Typography & Dual CTAs -->
+      <div class="lg:col-span-7">
+        <div data-hero-badge class="mb-6 inline-flex items-center gap-3 border border-white/15 bg-surface-dark px-3.5 py-2">
+          <Image
+            src={summitEmblem}
+            alt="E-Summit '27 emblem"
+            width={28}
+            height={32}
+            loading="eager"
+            class="h-6 w-auto object-contain"
+          />
+          <span class="h-4 w-px bg-white/15" aria-hidden="true"></span>
+          <span class="font-display text-xs font-semibold tracking-[0.2em] text-brand-orange uppercase">
+            {SUMMIT_INFO.theme}
+          </span>
+        </div>
+
+        <h1 class="font-display text-[3.1rem] leading-[0.94] font-bold tracking-[-0.035em] text-text-light sm:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.5rem]">
+          <span class="line-mask">
+            <span data-hero-line class="block">E-SUMMIT ’27</span>
+          </span>
+          <span class="line-mask mt-2">
+            <span
+              data-hero-line
+              class="block text-[1.45rem] leading-[1.15] font-medium tracking-[-0.02em] text-text-light/85 sm:text-[2.1rem] lg:text-[2.45rem]"
+            >
+              Annual Entrepreneurship Festival
+            </span>
+          </span>
+        </h1>
+
+        <p
+          data-hero-sub
+          class="mt-6 max-w-xl text-base leading-relaxed text-text-light/78 sm:text-lg"
+        >
+          IIT (BHU), Varanasi’s flagship corporate, founder, and investor conclave—convening
+          <strong class="font-semibold text-text-light">8,000+ participants</strong>, institutional
+          venture funds, and campus-incubated deep-tech startups on
+          <strong class="font-semibold text-brand-orange">05–07 March 2027</strong>.
+        </p>
+
+        <!-- Primary Corporate & Secondary Attendee CTAs -->
+        <div data-hero-ctas class="mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4">
+          <a
+            href="#sponsorship"
+            class="btn-primary rounded-sm px-6 py-3.5 text-sm uppercase"
+          >
+            <span>Become a Sponsor</span>
+            <Icon name="ArrowRight" size={16} />
+          </a>
+
+          <a
+            href="#about"
+            class="btn-secondary-dark rounded-sm px-6 py-3.5 text-sm"
+          >
+            <span>Explore the Summit</span>
+            <Icon name="ArrowDownRight" size={16} />
+          </a>
+
+          <a
+            href={SUMMIT_INFO.studentPortalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center gap-2 px-2 py-2 text-xs font-semibold tracking-[0.08em] text-muted uppercase transition-colors hover:text-brand-orange sm:ml-1"
+          >
+            <span>Student Registration</span>
+            <Icon name="ExternalLink" size={14} />
+          </a>
+        </div>
+
+        <!-- Institutional Credibility Line -->
+        <div
+          data-hero-foot
+          class="mt-12 grid grid-cols-2 gap-6 border-t border-white/12 pt-6 sm:grid-cols-3"
+        >
+          <div>
+            <p class="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">Dates</p>
+            <p class="mt-1 font-display text-base font-semibold text-text-light sm:text-lg">
+              05–07 March 2027
+            </p>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">Venue</p>
+            <p class="mt-1 font-display text-base font-semibold text-text-light sm:text-lg">
+              IIT (BHU), Varanasi
+            </p>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <p class="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">Focus</p>
+            <p class="mt-1 font-display text-base font-semibold text-text-light sm:text-lg">
+              Brand · Deal Flow · Talent
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Composed Cinematic Photography -->
+      <div class="lg:col-span-5">
+        <div class="relative">
+          <!-- Main Stage Photograph -->
+          <figure
+            data-hero-media
+            class="relative overflow-hidden border border-white/14 bg-surface-dark"
+          >
+            <Image
+              src={keynoteStage}
+              alt="Keynote address on the E-Summit stage at IIT (BHU), Varanasi"
+              width={900}
+              height={600}
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[4/3] w-full object-cover object-center lg:aspect-[5/4]"
+            />
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent"
+              aria-hidden="true"
+            ></div>
+            <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
+              <div>
+                <p class="text-[10px] font-semibold tracking-[0.16em] text-brand-orange uppercase">
+                  Previous Edition Archive
+                </p>
+                <p class="mt-0.5 text-xs font-medium text-text-light/90 sm:text-sm">
+                  Keynote stage at E-Summit ’26, IIT (BHU)
+                </p>
+              </div>
+              <span class="hidden border border-white/20 bg-bg-dark/75 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-text-light uppercase sm:inline-block">
+                2,500+ Live Audience
+              </span>
+            </figcaption>
+          </figure>
+
+          <!-- Secondary Architectural Inset (Desktop & Tablet) -->
+          <div
+            data-hero-inset
+            class="mt-4 grid grid-cols-12 items-center gap-4 border border-white/12 bg-surface-dark p-3 sm:p-3.5"
+          >
+            <div class="col-span-4 overflow-hidden">
+              <Image
+                src={campusGate}
+                alt="Swatantrata Bhawan illuminated during a past E-Summit edition"
+                width={320}
+                height={200}
+                loading="eager"
+                class="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+            <div class="col-span-8">
+              <p class="text-[10px] font-semibold tracking-[0.15em] text-brand-orange uppercase">
+                Corporate Partnerships Open
+              </p>
+              <p class="mt-1 text-xs leading-snug text-text-light/85 sm:text-[13px]">
+                Title (₹25L), Co-Title (₹20L) &amp; Associate (₹12L) tiers for brand positioning,
+                startup access, and campus engagement.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

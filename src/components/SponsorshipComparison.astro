@@ -1,0 +1,165 @@
+---
+import Icon from './Icon.astro';
+import { COMPARISON_ROWS, SPONSORSHIP_TIERS } from '../data/sponsorship';
+---
+
+<section
+  aria-label="Detailed sponsorship tier comparison"
+  class="border-b border-white/12 bg-surface-dark py-16 text-text-light sm:py-20"
+>
+  <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+    <div class="mb-8 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+      <div>
+        <p class="text-xs font-semibold tracking-[0.16em] text-brand-orange uppercase">
+          Deliverables Matrix
+        </p>
+        <h3 class="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          Side-by-Side Entitlement Comparison
+        </h3>
+      </div>
+      <p class="text-xs text-muted sm:text-sm">
+        Exact tier specifications mapped from pages 46–48 of the E-Summit ’27 brochure.
+      </p>
+    </div>
+
+    <!-- Desktop & Tablet Matrix (>= 768px) -->
+    <div class="hidden overflow-hidden border border-white/14 bg-bg-dark md:block">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b border-white/14 bg-surface-dark">
+            <th scope="col" class="w-[34%] px-3.5 py-5 font-display text-xs font-bold tracking-[0.14em] text-muted uppercase lg:px-5">
+              Deliverable / Entitlement
+            </th>
+            <th scope="col" class="w-[22%] border-l border-white/12 bg-brand-orange/8 px-3.5 py-5 lg:px-5">
+              <span class="block font-display text-xs font-bold tracking-[0.14em] text-brand-orange uppercase">
+                Title
+              </span>
+              <span class="mt-1 block font-display text-base font-bold text-text-light lg:text-lg">
+                ₹25,00,000
+              </span>
+            </th>
+            <th scope="col" class="w-[22%] border-l border-white/12 px-3.5 py-5 lg:px-5">
+              <span class="block font-display text-xs font-bold tracking-[0.14em] text-text-light uppercase">
+                Co-Title
+              </span>
+              <span class="mt-1 block font-display text-base font-bold text-text-light lg:text-lg">
+                ₹20,00,000
+              </span>
+            </th>
+            <th scope="col" class="w-[22%] border-l border-white/12 px-3.5 py-5 lg:px-5">
+              <span class="block font-display text-xs font-bold tracking-[0.14em] text-text-light uppercase">
+                Associate
+              </span>
+              <span class="mt-1 block font-display text-base font-bold text-text-light lg:text-lg">
+                ₹12,00,000
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10 text-sm">
+          {
+            COMPARISON_ROWS.map((row) => (
+              <tr class="transition-colors hover:bg-surface-dark/70">
+                <th scope="row" class="px-3.5 py-4 font-medium text-text-light lg:px-5">
+                  <span>{row.feature}</span>
+                  {row.note && (
+                    <span class="mt-1 block text-[11px] font-normal text-muted">{row.note}</span>
+                  )}
+                </th>
+
+                {[
+                  { val: row.title, isTitle: true },
+                  { val: row.coTitle, isTitle: false },
+                  { val: row.associate, isTitle: false },
+                ].map(({ val, isTitle }) => (
+                  <td
+                    class:list={[
+                      'border-l border-white/10 px-3.5 py-4 align-middle text-[12.5px] leading-snug lg:px-5 lg:text-[13px]',
+                      isTitle && 'bg-brand-orange/[0.04]',
+                    ]}
+                  >
+                    {typeof val === 'boolean' ? (
+                      val ? (
+                        <span class="inline-flex items-center gap-1.5 font-semibold text-brand-orange">
+                          <Icon name="Check" size={16} />
+                          <span>Included</span>
+                        </span>
+                      ) : (
+                        <span class="inline-flex items-center gap-1.5 text-muted">
+                          <Icon name="Minus" size={16} />
+                          <span class="sr-only">Not included</span>
+                        </span>
+                      )
+                    ) : (
+                      <span class="font-medium text-text-light/90">{val}</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Vertically Stacked Tier Cards (< 768px) -->
+    <div class="space-y-6 md:hidden">
+      {
+        SPONSORSHIP_TIERS.map((tier) => {
+          const key = tier.id === 'title' ? 'title' : tier.id === 'co-title' ? 'coTitle' : 'associate';
+          return (
+            <article
+              class:list={[
+                'border bg-bg-dark p-5',
+                tier.featured ? 'border-brand-orange' : 'border-white/14',
+              ]}
+            >
+              <div class="flex items-baseline justify-between gap-2 border-b border-white/12 pb-4">
+                <div>
+                  <p class="text-[11px] font-semibold tracking-[0.14em] text-brand-orange uppercase">
+                    {tier.name}
+                  </p>
+                  <p class="mt-1 tabular-nums-display text-2xl font-bold text-text-light">
+                    {tier.price}
+                  </p>
+                </div>
+                <a
+                  href="#contact-form"
+                  data-select-tier={`${tier.name} (${tier.price})`}
+                  class="btn-primary rounded-sm px-3.5 py-2 text-[11px] uppercase"
+                >
+                  Enquire
+                </a>
+              </div>
+
+              <dl class="mt-4 divide-y divide-white/10 text-xs">
+                {COMPARISON_ROWS.slice(0, -1).map((row) => {
+                  const val = row[key];
+                  return (
+                    <div class="flex items-start justify-between gap-4 py-3">
+                      <dt class="w-1/2 font-medium text-text-light/78">{row.feature}</dt>
+                      <dd class="w-1/2 text-right font-semibold">
+                        {typeof val === 'boolean' ? (
+                          val ? (
+                            <span class="inline-flex items-center gap-1 text-brand-orange">
+                              <Icon name="Check" size={14} />
+                              <span>Included</span>
+                            </span>
+                          ) : (
+                            <span class="text-muted">Not included</span>
+                          )
+                        ) : (
+                          <span class="text-text-light">{val}</span>
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

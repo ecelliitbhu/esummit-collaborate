@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { PREVIOUS_SPONSORS } from '../data/partners';
+
+const sponsorLogos = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/logos/sponsors/*.png',
+  { eager: true }
+);
+
+function getLogo(slug: string): ImageMetadata | undefined {
+  return sponsorLogos[`../assets/logos/sponsors/${slug}.png`]?.default;
+}
+
+const categories = ['All', 'Venture & Banking', 'Technology & Platforms', 'Enterprise & Consumer', 'Ecosystem & Media'] as const;
+---
+
+<section
+  id="previous-sponsors"
+  class="border-y border-black/10 bg-surface-light py-20 text-text-dark sm:py-24"
+>
+  <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 border-b border-black/12 pb-8 lg:flex-row lg:items-end">
+      <div data-reveal>
+        <p class="text-xs font-semibold tracking-[0.18em] text-brand-orange uppercase">
+          08 / Previous Sponsors &amp; Partners
+        </p>
+        <h2 class="mt-3 font-display text-3xl leading-[1.05] font-bold tracking-[-0.03em] sm:text-4xl lg:text-[3.1rem]">
+          Trusted by Leading Funds, Banks &amp; Technology Brands
+        </h2>
+        <p class="mt-3 max-w-2xl text-xs leading-relaxed text-muted-dark sm:text-sm">
+          Organizations that partnered with previous editions of E-Summit and E-Cell IIT (BHU).
+          Historical association does not imply confirmation for E-Summit ’27.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter previous sponsors by sector">
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-sponsor-filter={cat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'min-h-[40px] border px-3 py-2 text-xs font-semibold transition-colors',
+                idx === 0
+                  ? 'border-bg-dark bg-bg-dark text-text-light'
+                  : 'border-black/15 bg-bg-light text-text-dark hover:border-brand-orange',
+              ]}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-2 gap-px border border-black/12 bg-black/10 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6">
+      {
+        PREVIOUS_SPONSORS.map((sp) => {
+          const logo = getLogo(sp.slug);
+          return (
+            <div
+              data-sponsor-tile
+              data-sponsor-category={sp.category}
+              class="group flex flex-col items-center justify-center bg-surface-light p-5 transition-colors hover:bg-bg-light"
+              title={`${sp.name} — Previous Edition Partner`}
+            >
+              {logo && (
+                <Image
+                  src={logo}
+                  alt={`${sp.name} logo (previous edition partner)`}
+                  width={220}
+                  height={110}
+                  loading="lazy"
+                  class="max-h-12 w-auto max-w-[130px] object-contain opacity-90 transition-transform duration-300 group-hover:scale-105 group-hover:opacity-100"
+                />
+              )}
+              <span class="mt-2.5 text-center text-[10px] font-semibold tracking-[0.04em] text-muted-dark">
+                {sp.name}
+              </span>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const spBtns = document.querySelectorAll<HTMLButtonElement>('[data-sponsor-filter]');
+  const spTiles = document.querySelectorAll<HTMLElement>('[data-sponsor-tile]');
+
+  spBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.sponsorFilter;
+      spBtns.forEach((b) => {
+        const active = b.dataset.sponsorFilter === cat;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-bg-dark', active);
+        b.classList.toggle('border-bg-dark', active);
+        b.classList.toggle('text-text-light', active);
+        b.classList.toggle('bg-bg-light', !active);
+        b.classList.toggle('border-black/15', !active);
+        b.classList.toggle('text-text-dark', !active);
+      });
+      spTiles.forEach((tile) => {
+        const show = cat === 'All' || tile.dataset.sponsorCategory === cat;
+        tile.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>
