@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { MEDIA_COVERAGE } from '../data/partners';
+
+import toiVortex25 from '../assets/press/toi-vortex-25.png';
+import toiEsummit24 from '../assets/press/toi-esummit24.png';
+import toiTechstars from '../assets/press/toi-techstars.png';
+import panIitEv from '../assets/press/pan-iit-ev-conclave.png';
+import toiHult from '../assets/press/toi-hult-prize.png';
+import youthInc from '../assets/press/youth-inc-esummit22.png';
+
+const pressImages: Record<string, ImageMetadata> = {
+  'toi-vortex-25': toiVortex25,
+  'toi-esummit24': toiEsummit24,
+  'toi-techstars': toiTechstars,
+  'pan-iit-ev': panIitEv,
+  'toi-hult': toiHult,
+  'youth-inc': youthInc,
+};
+---
+
+<section id="media-coverage" class="bg-bg-light py-20 text-text-dark sm:py-24">
+  <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 border-b border-black/12 pb-8 md:flex-row md:items-end">
+      <div data-reveal>
+        <p class="text-xs font-semibold tracking-[0.18em] text-brand-orange uppercase">
+          09 / Press &amp; Media Coverage
+        </p>
+        <h2 class="mt-3 font-display text-3xl leading-[1.05] font-bold tracking-[-0.03em] sm:text-4xl lg:text-[3.1rem]">
+          National &amp; Regional Editorial Recognition
+        </h2>
+      </div>
+      <p data-reveal class="max-w-md text-xs leading-relaxed text-muted-dark sm:text-sm">
+        Archival editorial coverage documenting E-Cell IIT (BHU) and past E-Summit editions.
+        Independent press clippings are distinct from official paid media partnerships.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        MEDIA_COVERAGE.map((item) => {
+          const img = pressImages[item.imageKey];
+          return (
+            <article class="flex flex-col justify-between border border-black/12 bg-surface-light p-5">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
+                  <span class="text-brand-orange">{item.publication}</span>
+                  <span class="text-muted-dark">{item.date}</span>
+                </div>
+
+                {img && (
+                  <button
+                    type="button"
+                    data-press-open={item.id}
+                    class="group relative mt-4 block w-full overflow-hidden border border-black/10 bg-bg-light text-left"
+                    aria-label={`Inspect archival press clipping: ${item.headline}`}
+                  >
+                    <Image
+                      src={img}
+                      alt={`${item.publication} clipping: ${item.headline}`}
+                      width={600}
+                      height={400}
+                      loading="lazy"
+                      class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span class="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 bg-bg-dark/88 px-2.5 py-1 text-[10px] font-semibold tracking-[0.08em] text-text-light uppercase">
+                      <Icon name="Maximize2" size={12} />
+                      <span>Inspect Clipping</span>
+                    </span>
+                  </button>
+                )}
+
+                <h3 class="mt-4 font-display text-lg leading-snug font-bold text-text-dark">
+                  {item.headline}
+                </h3>
+                <p class="mt-2 text-xs leading-relaxed text-text-dark/75 sm:text-sm">
+                  {item.excerpt}
+                </p>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <!-- Press Clipping Dialog Modal -->
+  <dialog
+    id="press-modal"
+    class="m-auto max-h-[90vh] w-[94vw] max-w-3xl border border-black/20 bg-surface-light p-0 text-text-dark backdrop:bg-black/80"
+  >
+    <div class="flex items-center justify-between border-b border-black/12 px-5 py-4">
+      <div>
+        <p id="press-modal-pub" class="text-[11px] font-semibold tracking-[0.14em] text-brand-orange uppercase"></p>
+        <h3 id="press-modal-title" class="mt-0.5 font-display text-base font-bold sm:text-lg"></h3>
+      </div>
+      <button
+        id="press-modal-close"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center border border-black/15 text-text-dark hover:border-brand-orange hover:text-brand-orange"
+        aria-label="Close press clipping modal"
+      >
+        <Icon name="X" size={18} />
+      </button>
+    </div>
+    <div class="max-h-[75vh] overflow-auto bg-bg-light p-4 sm:p-6">
+      <img id="press-modal-img" src="" alt="" class="mx-auto h-auto max-w-full border border-black/12" />
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const pressModal = document.getElementById('press-modal') as HTMLDialogElement | null;
+  const pressClose = document.getElementById('press-modal-close');
+  const modalImg = document.getElementById('press-modal-img') as HTMLImageElement | null;
+  const modalPub = document.getElementById('press-modal-pub');
+  const modalTitle = document.getElementById('press-modal-title');
+
+  document.querySelectorAll<HTMLButtonElement>('[data-press-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('article');
+      const img = btn.querySelector('img');
+      const pub = card?.querySelector('span')?.textContent ?? '';
+      const title = card?.querySelector('h3')?.textContent ?? '';
+      if (modalImg && img) {
+        modalImg.src = img.currentSrc || img.src;
+        modalImg.alt = img.alt;
+      }
+      if (modalPub) modalPub.textContent = pub;
+      if (modalTitle) modalTitle.textContent = title;
+      pressModal?.showModal();
+    });
+  });
+
+  pressClose?.addEventListener('click', () => pressModal?.close());
+  pressModal?.addEventListener('click', (e) => {
+    if (e.target === pressModal) pressModal.close();
+  });
+</script>

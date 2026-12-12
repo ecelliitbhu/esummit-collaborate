@@ -1,0 +1,124 @@
+---
+import Icon from './Icon.astro';
+import { COMPETITIONS_DIRECTORY } from '../data/events';
+import { SUMMIT_INFO } from '../data/summit';
+
+const categories = ['All', 'Pitch & Capital', 'Strategy & Law', 'Design & Product', 'Campus Flagships'] as const;
+---
+
+<section
+  id="events-directory"
+  class="border-t border-white/12 bg-surface-dark py-20 text-text-light sm:py-24 lg:py-28"
+>
+  <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 border-b border-white/12 pb-8 lg:flex-row lg:items-end">
+      <div data-reveal>
+        <p class="text-xs font-semibold tracking-[0.18em] text-brand-orange uppercase">
+          06 / Competition Catalogue
+        </p>
+        <h2 class="mt-3 font-display text-3xl leading-[1.05] font-bold tracking-[-0.03em] sm:text-4xl lg:text-[3.1rem]">
+          Events &amp; Competitions Directory
+        </h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-text-light/75 sm:text-base">
+          Flagship challenges offering corporate sponsors problem-statement integration, rulebook
+          branding, jury seats, and direct participant engagement.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter competition categories">
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-event-filter={cat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'min-h-[40px] border px-3.5 py-2 text-xs font-semibold tracking-[0.04em] transition-colors',
+                idx === 0
+                  ? 'border-brand-orange bg-brand-orange text-bg-dark'
+                  : 'border-white/15 bg-bg-dark text-text-light/85 hover:border-brand-orange',
+              ]}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Competition Ledger -->
+    <div class="mt-8 grid grid-cols-1 gap-px border border-white/12 bg-white/12 md:grid-cols-2 lg:grid-cols-4">
+      {
+        COMPETITIONS_DIRECTORY.map((item, idx) => (
+          <article
+            data-event-card
+            data-event-category={item.category}
+            class="flex flex-col justify-between bg-bg-dark p-6 transition-colors hover:bg-surface-dark"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display text-xs font-bold text-brand-orange">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span class="border border-white/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-muted uppercase">
+                  {item.category}
+                </span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-text-light">{item.name}</h3>
+              <p class="mt-1 text-xs font-semibold text-text-light/75">{item.tagline}</p>
+              <p class="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>
+            </div>
+
+            <div class="mt-6 border-t border-white/10 pt-4 text-[11px] font-semibold tracking-[0.08em] text-text-light/65 uppercase">
+              Rulebook &amp; Jury Partnerable
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Schedule Clarification & Student Registration Link -->
+    <div class="mt-6 flex flex-col justify-between gap-4 border border-white/12 bg-bg-dark p-5 sm:flex-row sm:items-center">
+      <p class="text-xs leading-relaxed text-muted sm:text-[13px]">
+        <strong class="text-text-light">Catalogue Note:</strong> Competitions listed above reflect
+        the official E-Summit brochure catalogue (alongside <em>Xpanse</em> B-Plan sponsorship
+        tracks) and remain subject to final E-Summit ’27 schedule confirmation.
+      </p>
+      <a
+        href={SUMMIT_INFO.studentPortalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary-dark shrink-0 rounded-sm px-4 py-2.5 text-xs whitespace-nowrap"
+      >
+        <span>Attendee Portal</span>
+        <Icon name="ArrowUpRight" size={14} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-event-filter]');
+  const eventCards = document.querySelectorAll<HTMLElement>('[data-event-card]');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.eventFilter;
+      filterBtns.forEach((b) => {
+        const active = b.dataset.eventFilter === selected;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-brand-orange', active);
+        b.classList.toggle('border-brand-orange', active);
+        b.classList.toggle('text-bg-dark', active);
+        b.classList.toggle('bg-bg-dark', !active);
+        b.classList.toggle('border-white/15', !active);
+        b.classList.toggle('text-text-light/85', !active);
+      });
+
+      eventCards.forEach((card) => {
+        const show = selected === 'All' || card.dataset.eventCategory === selected;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>

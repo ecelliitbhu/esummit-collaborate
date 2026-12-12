@@ -1,0 +1,41 @@
+---
+import * as icons from 'lucide';
+
+interface Props {
+  name: keyof typeof icons;
+  class?: string;
+  size?: number;
+  strokeWidth?: number;
+}
+
+const { name, class: className = 'w-4 h-4', size = 18, strokeWidth = 1.75 } = Astro.props;
+const iconNode = icons[name] as Array<[string, Record<string, string | number>]> | undefined;
+---
+
+{
+  iconNode && (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width={strokeWidth}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class={className}
+      aria-hidden="true"
+    >
+      {iconNode.map(([tag, attrs]) => {
+        if (tag === 'path') return <path {...attrs} />;
+        if (tag === 'circle') return <circle {...attrs} />;
+        if (tag === 'rect') return <rect {...attrs} />;
+        if (tag === 'line') return <line {...attrs} />;
+        if (tag === 'polyline') return <polyline {...attrs} />;
+        if (tag === 'polygon') return <polygon {...attrs} />;
+        return null;
+      })}
+    </svg>
+  )
+}

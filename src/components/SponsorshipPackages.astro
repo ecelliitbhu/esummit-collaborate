@@ -1,0 +1,219 @@
+---
+import Icon from './Icon.astro';
+import { SPONSORSHIP_TIERS } from '../data/sponsorship';
+---
+
+<section
+  id="sponsorship"
+  class="bg-bg-dark bg-editorial-grid-dark pt-20 pb-12 text-text-light sm:pt-24 sm:pb-16 lg:pt-28"
+>
+  <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="flex flex-col justify-between gap-6 border-b border-white/12 pb-8 lg:flex-row lg:items-end">
+      <div data-reveal>
+        <p class="text-xs font-semibold tracking-[0.18em] text-brand-orange uppercase">
+          10 / Sponsorship Opportunities
+        </p>
+        <h2 class="mt-3 font-display text-3xl leading-[1.05] font-bold tracking-[-0.03em] sm:text-4xl lg:text-[3.2rem]">
+          Corporate Partnership Tiers
+        </h2>
+        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-text-light/78 sm:text-base">
+          Three structured sponsorship tiers designed for flagship event ownership, pre-event
+          startup access, physical campus footprint, and national media visibility.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button
+          type="button"
+          id="open-brochure-modal"
+          class="btn-secondary-dark rounded-sm px-4 py-3 text-xs uppercase"
+        >
+          <Icon name="FileText" size={15} />
+          <span>Download Sponsorship Brochure</span>
+        </button>
+        <a
+          href="#contact-form"
+          data-select-tier="Custom Partnership Discussion"
+          class="btn-primary rounded-sm px-5 py-3 text-xs uppercase"
+        >
+          <span>Discuss a Partnership</span>
+          <Icon name="ArrowRight" size={15} />
+        </a>
+      </div>
+    </div>
+
+    <!-- 3 Sponsorship Panels -->
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      {
+        SPONSORSHIP_TIERS.map((tier) => (
+          <article
+            data-tier-card
+            class:list={[
+              'flex flex-col justify-between border p-6 transition-colors sm:p-8',
+              tier.featured
+                ? 'border-brand-orange bg-surface-dark'
+                : 'border-white/14 bg-surface-dark/65 hover:border-white/30',
+            ]}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-display text-xs font-bold tracking-[0.16em] text-brand-orange uppercase">
+                  {tier.name}
+                </span>
+                {tier.featured && (
+                  <span class="bg-brand-orange px-2.5 py-0.5 font-display text-[10px] font-bold tracking-[0.1em] text-bg-dark uppercase">
+                    Flagship Tier
+                  </span>
+                )}
+              </div>
+
+              <div class="mt-4 border-b border-white/12 pb-6">
+                <p class="tabular-nums-display text-3xl font-bold tracking-tight text-text-light sm:text-4xl">
+                  {tier.price}
+                </p>
+                <p class="mt-1.5 text-xs font-medium text-muted">{tier.designation}</p>
+              </div>
+
+              <!-- Key Structural Specs -->
+              <dl class="mt-5 space-y-3 border-b border-white/12 pb-5 text-xs sm:text-[13px]">
+                <div>
+                  <dt class="font-semibold tracking-[0.08em] text-muted uppercase">
+                    Event Association
+                  </dt>
+                  <dd class="mt-0.5 font-medium text-text-light">{tier.eventAssociation}</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold tracking-[0.08em] text-muted uppercase">
+                    Pre-Event Association
+                  </dt>
+                  <dd class="mt-0.5 font-medium text-text-light">{tier.preEventAssociation}</dd>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <dt class="font-semibold tracking-[0.08em] text-muted uppercase">
+                      Stall Space
+                    </dt>
+                    <dd class="mt-0.5 font-display font-bold text-brand-orange">
+                      {tier.stallSpace}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="font-semibold tracking-[0.08em] text-muted uppercase">
+                      Participant Leads
+                    </dt>
+                    <dd class="mt-0.5 font-medium text-text-light">{tier.leadScope}</dd>
+                  </div>
+                </div>
+              </dl>
+
+              <!-- Bullet Benefits -->
+              <ul class="mt-5 space-y-2.5 text-xs leading-relaxed text-text-light/82 sm:text-[13px]">
+                {tier.highlights.map((h) => (
+                  <li class="flex items-start gap-2.5">
+                    <Icon name="Check" size={15} class="mt-0.5 shrink-0 text-brand-orange" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-2">
+              <a
+                href="#contact-form"
+                data-select-tier={`${tier.name} (${tier.price})`}
+                class:list={[
+                  'w-full rounded-sm px-5 py-3.5 text-xs uppercase',
+                  tier.featured ? 'btn-primary' : 'btn-secondary-dark',
+                ]}
+              >
+                <span>Enquire for {tier.name}</span>
+                <Icon name="ArrowRight" size={15} />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Action Bar & Governance Footnote -->
+    <div class="mt-8 flex flex-col justify-between gap-4 border border-white/12 bg-surface-dark p-5 sm:flex-row sm:items-center">
+      <p class="text-xs leading-relaxed text-muted">
+        <strong class="text-text-light">*Data Governance Note:</strong> Participant-lead access is
+        subject to internal approval of applicable data-sharing and privacy terms prior to
+        sponsorship agreement execution.
+      </p>
+      <a
+        href="#contact"
+        class="inline-flex min-h-[44px] shrink-0 items-center gap-2 font-display text-xs font-bold tracking-[0.08em] text-brand-orange uppercase hover:underline"
+      >
+        <span>Contact Sponsorship Team</span>
+        <Icon name="ArrowDownRight" size={14} />
+      </a>
+    </div>
+  </div>
+
+  <!-- Sponsorship Brochure Request Dialog -->
+  <dialog
+    id="brochure-modal"
+    class="m-auto w-[92vw] max-w-lg border border-white/20 bg-surface-dark p-6 text-text-light backdrop:bg-black/80 sm:p-8"
+  >
+    <div class="flex items-start justify-between gap-4 border-b border-white/12 pb-4">
+      <div>
+        <p class="text-[11px] font-semibold tracking-[0.15em] text-brand-orange uppercase">
+          Official Partner Deck
+        </p>
+        <h3 class="mt-1 font-display text-xl font-bold">
+          Request the E-Summit ’27 Sponsorship Brochure
+        </h3>
+      </div>
+      <button
+        id="close-brochure-modal"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-text-light hover:border-brand-orange hover:text-brand-orange"
+        aria-label="Close brochure request dialog"
+      >
+        <Icon name="X" size={18} />
+      </button>
+    </div>
+
+    <p class="mt-4 text-sm leading-relaxed text-text-light/80">
+      To ensure corporate sponsors receive the latest approved external deck (with confirmed
+      E-Summit ’27 deliverables and brand guidelines), our partnership leads share the PDF directly
+      upon request.
+    </p>
+
+    <div class="mt-6 flex flex-col gap-3">
+      <a
+        href="mailto:oppilan.iniyan.bme23@itbhu.ac.in,gourav.pandey.phe23@itbhu.ac.in?subject=Request%3A%20E-Summit%20'27%20Official%20Sponsorship%20Brochure&body=Hello%20E-Cell%20IIT%20(BHU)%20Sponsorship%20Team%2C%0A%0APlease%20share%20the%20approved%20external%20E-Summit%20'27%20Sponsorship%20Brochure%20PDF%20for%20our%20review.%0A%0AOrganization%3A%20%0AContact%20Name%3A%20%0APreferred%20Tier%20(Title%20%2F%20Co-Title%20%2F%20Associate)%3A%20"
+        class="btn-primary w-full rounded-sm px-5 py-3 text-xs uppercase"
+      >
+        <Icon name="Mail" size={15} />
+        <span>Request Brochure via Email</span>
+      </a>
+      <a
+        href="#contact-form"
+        id="brochure-to-form"
+        data-select-tier="Request Official Sponsorship Brochure PDF"
+        class="btn-secondary-dark w-full rounded-sm px-5 py-3 text-xs uppercase"
+      >
+        <span>Use Partnership Enquiry Form</span>
+        <Icon name="ArrowRight" size={15} />
+      </a>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const brochureModal = document.getElementById('brochure-modal') as HTMLDialogElement | null;
+  const openBrochure = document.getElementById('open-brochure-modal');
+  const closeBrochure = document.getElementById('close-brochure-modal');
+  const brochureToForm = document.getElementById('brochure-to-form');
+
+  openBrochure?.addEventListener('click', () => brochureModal?.showModal());
+  closeBrochure?.addEventListener('click', () => brochureModal?.close());
+  brochureToForm?.addEventListener('click', () => brochureModal?.close());
+  brochureModal?.addEventListener('click', (e) => {
+    if (e.target === brochureModal) brochureModal.close();
+  });
+</script>

@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import ecellLogoLight from '../assets/logos/ecell-logo-lighttext.png';
+import Icon from './Icon.astro';
+import { NAV_ITEMS, SUMMIT_INFO } from '../data/summit';
+import { PRIMARY_CONTACTS } from '../data/contacts';
+---
+
+<footer class="border-t border-white/12 bg-bg-dark py-14 text-text-light sm:py-16">
+  <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 border-b border-white/12 pb-12 md:grid-cols-12">
+      <!-- Brand Column -->
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3">
+          <Image
+            src={ecellLogoLight}
+            alt="E-Cell IIT (BHU) Varanasi"
+            width={126}
+            height={51}
+            loading="lazy"
+            class="h-9 w-auto object-contain"
+          />
+          <span class="h-6 w-px bg-white/15" aria-hidden="true"></span>
+          <div>
+            <p class="font-display text-sm font-bold tracking-[0.14em]">E-SUMMIT ’27</p>
+            <p class="text-[11px] font-semibold tracking-[0.12em] text-brand-orange uppercase">
+              {SUMMIT_INFO.theme}
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-5 max-w-md text-sm leading-relaxed text-muted">
+          The annual entrepreneurship festival of IIT (BHU), Varanasi—organised by the
+          Entrepreneurship Cell. Scheduled for <strong class="text-text-light">{SUMMIT_INFO.dates}</strong>.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={SUMMIT_INFO.studentPortalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary-dark rounded-sm px-4 py-2.5 text-xs"
+          >
+            <span>Student Registration Portal</span>
+            <Icon name="ArrowUpRight" size={14} />
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="md:col-span-3">
+        <p class="text-[11px] font-semibold tracking-[0.16em] text-brand-orange uppercase">
+          Navigation
+        </p>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-text-light/80 md:grid-cols-1">
+          {
+            NAV_ITEMS.map((item) => (
+              <li>
+                <a href={item.href} class="transition-colors hover:text-brand-orange">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Contact & Social Column -->
+      <div class="md:col-span-4">
+        <p class="text-[11px] font-semibold tracking-[0.16em] text-brand-orange uppercase">
+          Partnership Desk
+        </p>
+        <div class="mt-4 space-y-3 text-sm">
+          {
+            PRIMARY_CONTACTS.map((c) => (
+              <div>
+                <p class="font-display font-semibold text-text-light">
+                  {c.name} <span class="text-xs font-normal text-muted">· {c.role}</span>
+                </p>
+                <a
+                  href={`mailto:${c.email}`}
+                  class="text-xs text-muted transition-colors hover:text-brand-orange"
+                >
+                  {c.email}
+                </a>
+              </div>
+            ))
+          }
+        </div>
+
+        <p class="mt-6 text-[11px] font-semibold tracking-[0.16em] text-brand-orange uppercase">
+          Official Channels
+        </p>
+        <div class="mt-3 flex flex-wrap gap-2.5">
+          {
+            SUMMIT_INFO.socialLinks.map((s) => (
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[40px] items-center gap-1.5 border border-white/15 px-3 py-1.5 text-xs font-medium text-text-light/85 transition-colors hover:border-brand-orange hover:text-brand-orange"
+              >
+                <span>{s.label}</span>
+                <Icon name="ArrowUpRight" size={12} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col justify-between gap-3 text-xs text-muted sm:flex-row sm:items-center">
+      <p>© 2026–2027 Entrepreneurship Cell, IIT (BHU), Varanasi. All rights reserved.</p>
+      <p>Corporate &amp; Sponsorship Showcase · {SUMMIT_INFO.dates}</p>
+    </div>
+  </div>
+</footer>
