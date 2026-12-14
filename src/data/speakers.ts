@@ -4,6 +4,7 @@ export interface SpeakerRecord {
   organization: string;
   edition: '2026' | '2025' | 'archive';
   photoSlug?: string;
+  photoUrl?: string;
 }
 
 export const EDITION_SUMMARIES = [
@@ -41,7 +42,7 @@ export const SPEAKERS_2026: SpeakerRecord[] = [
   { name: 'Natwar Agarwal', role: 'Founder & Director', organization: 'Bacca Bucci', edition: '2026', photoSlug: 'e26-natwar-agarwal' },
   { name: 'Vidushi Vijayvergia', role: 'Chief Executive Officer', organization: 'ISAK Fragrances', edition: '2026', photoSlug: 'e26-vidushi-vijayvergia' },
   { name: 'Deepak Gupta', role: 'General Partner', organization: 'WEH Ventures', edition: '2026', photoSlug: 'e26-deepak-gupta' },
-  { name: 'Gunjan Shukla', role: 'Global Head of Finance', organization: 'Prosus Group', edition: '2026', photoSlug: 'e26-gunjan-shukla' },
+  { name: 'Gunjan Shukla', role: 'Global Head of Finance', organization: 'Prosus Group', edition: '2026', photoUrl: 'https://ik.imagekit.io/ecelliitbhu/website/past_speakers/gunjanshukla.jpeg?updatedAt=1752043288516' },
   { name: 'Rajesh Mane', role: 'Co-Founder & Managing Partner', organization: 'Spotlight', edition: '2026', photoSlug: 'e26-rajesh-mane' },
 ];
 
