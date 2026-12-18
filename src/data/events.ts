@@ -16,6 +16,35 @@ export interface CompetitionItem {
   description: string;
 }
 
+export interface EventHighlight {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export const EVENT_HIGHLIGHTS: EventHighlight[] = [
+  {
+    value: '12',
+    label: 'Events & Competitions',
+    detail: 'Flagship startup, strategy, product, and campus challenges',
+  },
+  {
+    value: '7,500+',
+    label: 'Registrations',
+    detail: 'Pan-India students, founders, and builders competing',
+  },
+  {
+    value: '400+',
+    label: 'Institutions Reached',
+    detail: 'Universities and colleges participating nationwide',
+  },
+  {
+    value: '3',
+    label: 'Competition Tracks',
+    detail: 'Startup Events, Strategy Events & Fun Events',
+  },
+];
+
 export const SUMMIT_EXPERIENCES: ExperienceItem[] = [
   {
     id: 'million-dollar-pitch',

@@ -5,6 +5,11 @@ export interface ValuePillar {
   deliverables: string[];
 }
 
+export interface TierHighlight {
+  label: string;
+  included: boolean;
+}
+
 export interface SponsorshipTier {
   id: 'title' | 'co-title' | 'associate';
   name: string;
@@ -13,9 +18,8 @@ export interface SponsorshipTier {
   featured?: boolean;
   stallSpace: string;
   eventAssociation: string;
-  preEventAssociation: string;
   leadScope: string;
-  highlights: string[];
+  highlights: TierHighlight[];
 }
 
 export interface ComparisonRow {
@@ -99,15 +103,15 @@ export const SPONSORSHIP_TIERS: SponsorshipTier[] = [
     featured: true,
     stallSpace: 'Large (~36 sq m)',
     eventAssociation: 'Presenting Sponsor for Boat Event & Million Dollar Pitch',
-    preEventAssociation: 'Presenting Sponsor for both pre-events: Startup Junction & VC Scout',
     leadScope: 'All events*',
     highlights: [
-      'Exclusive Title Sponsor designation across all summit touchpoints',
-      'Presenting association with Boat Event & Million Dollar Pitch',
-      'Presenting sponsor for both Startup Junction & VC Scout pre-events',
-      '36 sq m flagship exhibition stall & Photo Booth logo inclusion',
-      'Branding on rulebooks, problem statements, winner trophies & certificates',
-      'Offline Promotional Awareness Drive + Media & Radio publicity',
+      { label: 'Photo Booth logo inclusion (main attraction at IIT (BHU))', included: true },
+      { label: 'Publicity on rulebooks & problem statements', included: true },
+      { label: "Logo on winners' trophies & certificates", included: true },
+      { label: 'Offline promotional awareness drive', included: true },
+      { label: 'Promotion among attending founders & startups', included: true },
+      { label: 'Publicity on all E-Cell social media platforms', included: true },
+      { label: 'Publicity via media & radio partners', included: true },
     ],
   },
   {
@@ -117,15 +121,15 @@ export const SPONSORSHIP_TIERS: SponsorshipTier[] = [
     designation: "E-Summit '27 Co-Title Sponsor",
     stallSpace: 'Medium (~25 sq m)',
     eventAssociation: 'Co-Presenting Sponsor for Boat Event; Presenting for Xpanse (B-Plan)',
-    preEventAssociation: 'Presenting Sponsor for one pre-event: VC Scout',
     leadScope: 'All events except Million Dollar Pitch*',
     highlights: [
-      'Co-Title Sponsor designation across core summit properties',
-      'Co-Presenting for Boat Event & Presenting for Xpanse B-Plan competition',
-      'Presenting sponsor for Venture Capital Scout pre-event',
-      '25 sq m exhibition stall & Photo Booth logo inclusion',
-      'Branding on rulebooks, problem statements, winner trophies & certificates',
-      'Offline Promotional Awareness Drive + Media & Radio publicity',
+      { label: 'Photo Booth logo inclusion (main attraction at IIT (BHU))', included: true },
+      { label: 'Publicity on rulebooks & problem statements', included: true },
+      { label: "Logo on winners' trophies & certificates", included: true },
+      { label: 'Offline promotional awareness drive', included: true },
+      { label: 'Promotion among attending founders & startups', included: true },
+      { label: 'Publicity on all E-Cell social media platforms', included: true },
+      { label: 'Publicity via media & radio partners', included: true },
     ],
   },
   {
@@ -135,15 +139,15 @@ export const SPONSORSHIP_TIERS: SponsorshipTier[] = [
     designation: "E-Summit '27 Associate Sponsor",
     stallSpace: 'Small (~16 sq m)',
     eventAssociation: 'Presenting Partner for Campus Ambassador Internship Program',
-    preEventAssociation: 'Not included',
     leadScope: 'All events except Million Dollar Pitch & Xpanse*',
     highlights: [
-      'Associate Sponsor designation across summit communications',
-      'Presenting Partner for Campus Ambassador Internship Program',
-      '16 sq m exhibition stall at Startup Showcase',
-      'Publicity on all E-Cell social media platforms',
-      'Promotion among founders, co-founders & startups attending E-Summit ’27',
-      'Publicity via Media & Radio partners',
+      { label: 'Photo Booth logo inclusion (main attraction at IIT (BHU))', included: false },
+      { label: 'Publicity on rulebooks & problem statements', included: false },
+      { label: "Logo on winners' trophies & certificates", included: false },
+      { label: 'Offline promotional awareness drive', included: false },
+      { label: 'Promotion among attending founders & startups', included: true },
+      { label: 'Publicity on all E-Cell social media platforms', included: true },
+      { label: 'Publicity via media & radio partners', included: true },
     ],
   },
 ];
