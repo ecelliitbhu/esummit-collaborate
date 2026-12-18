@@ -5,7 +5,7 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
 
 <section
   id="sponsorship"
-  class="bg-bg-dark bg-editorial-grid-dark pt-20 pb-12 text-text-light sm:pt-24 sm:pb-16 lg:pt-28"
+  class="border-b border-white/12 bg-bg-dark bg-editorial-grid-dark py-20 text-text-light sm:py-24 lg:py-28"
 >
   <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
     <!-- Section Header -->
@@ -18,8 +18,8 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
           Corporate Partnership Tiers
         </h2>
         <p class="mt-3 max-w-2xl text-sm leading-relaxed text-text-light/78 sm:text-base">
-          Three structured sponsorship tiers designed for flagship event ownership, pre-event
-          startup access, physical campus footprint, and national media visibility.
+          Three structured sponsorship tiers designed for flagship event ownership, startup access,
+          physical campus footprint, and national media visibility.
         </p>
       </div>
 
@@ -83,12 +83,6 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
                   </dt>
                   <dd class="mt-0.5 font-medium text-text-light">{tier.eventAssociation}</dd>
                 </div>
-                <div>
-                  <dt class="font-semibold tracking-[0.08em] text-muted uppercase">
-                    Pre-Event Association
-                  </dt>
-                  <dd class="mt-0.5 font-medium text-text-light">{tier.preEventAssociation}</dd>
-                </div>
                 <div class="grid grid-cols-2 gap-3 pt-1">
                   <div>
                     <dt class="font-semibold tracking-[0.08em] text-muted uppercase">
@@ -108,11 +102,23 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
               </dl>
 
               <!-- Bullet Benefits -->
-              <ul class="mt-5 space-y-2.5 text-xs leading-relaxed text-text-light/82 sm:text-[13px]">
+              <ul class="mt-5 space-y-2.5 text-xs leading-relaxed sm:text-[13px]">
                 {tier.highlights.map((h) => (
-                  <li class="flex items-start gap-2.5">
-                    <Icon name="Check" size={15} class="mt-0.5 shrink-0 text-brand-orange" />
-                    <span>{h}</span>
+                  <li
+                    class:list={[
+                      'flex items-start gap-2.5',
+                      h.included ? 'text-text-light/85' : 'text-muted/65',
+                    ]}
+                  >
+                    {h.included ? (
+                      <Icon name="Check" size={15} class="mt-0.5 shrink-0 text-brand-orange" />
+                    ) : (
+                      <Icon name="Minus" size={15} class="mt-0.5 shrink-0 text-muted/60" />
+                    )}
+                    <span class:list={[!h.included && 'line-through']}>
+                      {h.label}
+                      {!h.included && <span class="sr-only"> (Not included)</span>}
+                    </span>
                   </li>
                 ))}
               </ul>
