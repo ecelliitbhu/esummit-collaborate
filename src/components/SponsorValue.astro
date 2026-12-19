@@ -55,7 +55,44 @@ import { DELIVERABLE_GROUPS, SPONSOR_VALUE_PILLARS } from '../data/sponsorship';
 
       <!-- Scrolling 6 Value Pillars -->
       <div class="lg:col-span-7">
-        <div class="divide-y divide-white/12 border-t border-b border-white/12">
+        <!-- Mobile 2x3 Compact Matrix (< lg) -->
+        <div class="grid grid-cols-2 gap-px border border-white/14 bg-white/12 lg:hidden">
+          {
+            SPONSOR_VALUE_PILLARS.map((pillar) => (
+              <article class="flex flex-col justify-between bg-bg-dark p-3.5 sm:p-5">
+                <div>
+                  <span class="font-display text-xs font-bold text-brand-orange">
+                    {pillar.index}
+                  </span>
+                  <h3 class="mt-1 font-display text-sm font-bold leading-snug text-text-light sm:text-base">
+                    {pillar.title}
+                  </h3>
+                  <ul class="mt-2.5 space-y-1.5 border-t border-white/10 pt-2.5 text-[11px] leading-snug text-text-light/82 sm:text-xs">
+                    {pillar.deliverables.map((d) => (
+                      <li class="flex items-start gap-1.5">
+                        <span class="mt-1.5 h-1 w-1 shrink-0 bg-brand-orange" aria-hidden="true"></span>
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <details class="group mt-3 border-t border-white/10 pt-2">
+                  <summary class="flex cursor-pointer list-none items-center justify-between text-[10px] font-semibold tracking-[0.08em] text-brand-orange uppercase">
+                    <span>Overview</span>
+                    <span class="transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p class="mt-1.5 text-[11px] leading-relaxed text-text-light/75">
+                    {pillar.summary}
+                  </p>
+                </details>
+              </article>
+            ))
+          }
+        </div>
+
+        <!-- Desktop Value Pillars (unchanged on >= lg) -->
+        <div class="hidden divide-y divide-white/12 border-t border-b border-white/12 lg:block">
           {
             SPONSOR_VALUE_PILLARS.map((pillar) => (
               <article data-reveal class="py-7 sm:py-8">

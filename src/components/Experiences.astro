@@ -12,6 +12,17 @@ import panelPhoto from '../assets/photos/shark-tank-panel-1.png';
 import { SUMMIT_EXPERIENCES } from '../data/events';
 
 const [mdp, junction, vcScout, expo, cruise, keynote, fireside, panel] = SUMMIT_EXPERIENCES;
+
+const mobilePhotos = {
+  mdp: { src: mdpPhoto, alt: 'Founders pitching on stage at Million Dollar Pitch', pos: 'object-center' },
+  junction: { src: junctionPhoto, alt: 'Startup Junction investor pitching session', pos: 'object-center' },
+  vcscout: { src: vcScoutPhoto, alt: 'Venture Capital Scout practical investment training session', pos: 'object-center' },
+  expo: { src: expoStallsPhoto, alt: 'Founders demonstrating products at Rajputana Ground Startup Showcase', pos: 'object-center' },
+  cruise: { src: cruisePhoto, alt: 'Cruise Networking Dinner hosted on the Ganges during E-Summit', pos: 'object-center' },
+  keynote: { src: keynotePhoto, alt: 'Keynote address at E-Summit mainstage', pos: 'object-center' },
+  fireside: { src: firesidePhoto, alt: "Ankur Warikoo speaking during Fireside & Keynote interaction at E-Summit '25", pos: 'object-top' },
+  panel: { src: panelPhoto, alt: 'Shark Tank India founders during E-Summit panel discussion', pos: 'object-center' },
+} as const;
 ---
 
 <section
@@ -35,6 +46,72 @@ const [mdp, junction, vcScout, expo, cruise, keynote, fireside, panel] = SUMMIT_
       </p>
     </div>
 
+    <!-- Mobile Compact Skimmable Matrix (< lg) -->
+    <div class="mt-8 grid grid-cols-2 gap-px border border-black/12 bg-black/12 lg:hidden">
+      {
+        SUMMIT_EXPERIENCES.map((item) => {
+          const photo = mobilePhotos[item.photoKey];
+          const primaryMetrics = item.metrics.slice(0, 2);
+          return (
+            <article class="flex flex-col justify-between bg-surface-light p-3.5 sm:p-5">
+              <div>
+                <div class="overflow-hidden border border-black/10">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={480}
+                    height={300}
+                    loading="lazy"
+                    class={`aspect-[16/10] w-full object-cover ${photo.pos}`}
+                  />
+                </div>
+                <p class="mt-3 text-[9px] font-semibold tracking-[0.12em] text-brand-orange uppercase sm:text-[10px]">
+                  {item.category}
+                </p>
+                <h3 class="mt-1 font-display text-sm font-bold leading-snug text-text-dark sm:text-lg">
+                  {item.title}
+                </h3>
+
+                <div class="mt-2.5 grid grid-cols-1 gap-2 border-t border-black/10 pt-2.5 sm:grid-cols-2">
+                  {primaryMetrics.map((m) => (
+                    <div>
+                      <p class="tabular-nums-display text-base font-bold leading-none text-text-dark sm:text-lg">
+                        {m.value}
+                      </p>
+                      <p class="mt-0.5 text-[10px] leading-tight text-muted-dark">{m.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <details class="group mt-3 border-t border-black/10 pt-2">
+                <summary class="flex cursor-pointer list-none items-center justify-between text-[10px] font-semibold tracking-[0.08em] text-brand-orange uppercase">
+                  <span>Details</span>
+                  <span class="transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <div class="mt-2 space-y-2 text-[11px] leading-relaxed text-text-dark/80">
+                  <p>{item.summary}</p>
+                  <p class="text-[10px] text-muted-dark">{item.highlights}</p>
+                  {item.metrics.length > 2 && (
+                    <div class="grid grid-cols-2 gap-2 border-t border-black/10 pt-2">
+                      {item.metrics.slice(2).map((m) => (
+                        <div>
+                          <p class="tabular-nums-display text-sm font-bold text-text-dark">{m.value}</p>
+                          <p class="text-[10px] leading-tight text-muted-dark">{m.label}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </details>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Desktop Editorial Layout (unchanged on >= lg) -->
+    <div class="hidden lg:block">
     <!-- Row 1: Asymmetric Deal-Flow Pair (7 / 5) -->
     <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
       <!-- Million Dollar Pitch -->
@@ -305,6 +382,7 @@ const [mdp, junction, vcScout, expo, cruise, keynote, fireside, panel] = SUMMIT_
           </div>
         </article>
       </div>
+    </div>
     </div>
   </div>
 </section>

@@ -2,11 +2,10 @@
 import Icon from './Icon.astro';
 import {
   ECOSYSTEM_HIGHLIGHTS,
-  ECOSYSTEM_SEGMENTS,
-  INCUBATION_CENTRES,
   PROMINENT_ALUMNI_STARTUPS,
   STUDENT_RECENT_STARTUPS,
 } from '../data/ecosystem';
+import { SUMMIT_INFO } from '../data/summit';
 ---
 
 <section id="ecosystem" class="border-t border-black/10 bg-surface-light py-20 text-text-dark sm:py-24 lg:py-28">
@@ -18,7 +17,7 @@ import {
           03 / The Entrepreneurial Ecosystem
         </p>
         <h2 class="mt-3 font-display text-3xl leading-[1.05] font-bold tracking-[-0.03em] sm:text-4xl lg:text-[3.1rem]">
-          Four Stakeholder Pillars. Six Incubators. One Campus Hub.
+          Six Incubators. One Campus Hub.
         </h2>
       </div>
       <div data-reveal class="lg:col-span-6">
@@ -31,7 +30,13 @@ import {
     </div>
 
     <!-- Ecosystem Scale Strip -->
-    <div class="grid grid-cols-2 border-b border-black/12 lg:grid-cols-4">
+    <a
+      href={SUMMIT_INFO.ecellWebsiteUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Explore IIT (BHU)'s entrepreneurial ecosystem on E-Cell IIT (BHU)"
+      class="group grid grid-cols-2 border-b border-black/12 transition-colors hover:bg-bg-light/60 lg:grid-cols-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+    >
       {
         ECOSYSTEM_HIGHLIGHTS.map((item, idx) => (
           <div
@@ -45,110 +50,23 @@ import {
             <p class="tabular-nums-display text-3xl font-bold tracking-tight text-brand-orange sm:text-4xl">
               {item.value}
             </p>
-            <p class="mt-1.5 font-display text-sm font-bold text-text-dark sm:text-base">
+            <p class="mt-1.5 font-display text-sm font-bold text-text-dark transition-colors group-hover:text-brand-orange sm:text-base">
               {item.label}
             </p>
             <p class="mt-1 text-xs text-muted-dark">{item.detail}</p>
           </div>
         ))
       }
-    </div>
+    </a>
 
-    <!-- Interactive 4-Segment Stakeholder Architecture -->
-    <div class="mt-12 grid grid-cols-1 gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-10">
-      <div class="lg:col-span-4">
-        <p class="text-xs font-semibold tracking-[0.15em] text-muted-dark uppercase">
-          Stakeholder Architecture
-        </p>
-        <p class="mt-2 text-sm text-text-dark/75">
-          Select an ecosystem vertical to inspect E-Cell’s structured programs and touchpoints.
-        </p>
-
-        <div
-          class="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-1"
-          role="tablist"
-          aria-label="E-Cell IIT BHU Ecosystem Segments"
-        >
-          {
-            ECOSYSTEM_SEGMENTS.map((seg, idx) => (
-              <button
-                type="button"
-                role="tab"
-                data-eco-tab={seg.id}
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                class:list={[
-                  'eco-tab flex min-h-[48px] items-center justify-between border px-4 py-3 text-left font-display text-sm font-semibold transition-all sm:text-base',
-                  idx === 0
-                    ? 'border-bg-dark bg-bg-dark text-text-light'
-                    : 'border-black/12 bg-bg-light text-text-dark hover:border-brand-orange',
-                ]}
-              >
-                <span>
-                  <span class="mr-2 text-xs text-brand-orange">0{idx + 1}</span>
-                  {seg.title}
-                </span>
-                <Icon name="ChevronRight" size={16} class="hidden shrink-0 lg:block" />
-              </button>
-            ))
-          }
-        </div>
-      </div>
-
-      <div class="lg:col-span-8">
-        {
-          ECOSYSTEM_SEGMENTS.map((seg, idx) => (
-            <div
-              data-eco-panel={seg.id}
-              role="tabpanel"
-              class:list={[
-                'border border-black/12 bg-bg-light p-6 sm:p-8',
-                idx !== 0 && 'hidden',
-              ]}
-            >
-              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-black/10 pb-5">
-                <div>
-                  <span class="text-[11px] font-semibold tracking-[0.16em] text-brand-orange uppercase">
-                    Segment 0{idx + 1} · {seg.title}
-                  </span>
-                  <h3 class="mt-1 font-display text-2xl font-bold text-text-dark sm:text-3xl">
-                    {seg.tagline}
-                  </h3>
-                </div>
-              </div>
-
-              <p class="mt-4 text-sm leading-relaxed text-text-dark/80 sm:text-base">
-                {seg.summary}
-              </p>
-
-              <div class:list={[
-                'mt-7 grid grid-cols-1 gap-6',
-                seg.pillars.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2',
-              ]}>
-                {seg.pillars.map((pillar) => (
-                  <div class="border-t border-black/15 pt-4">
-                    <h4 class="font-display text-xs font-bold tracking-[0.12em] text-muted-dark uppercase">
-                      {pillar.heading}
-                    </h4>
-                    <ul class="mt-3 space-y-2 text-sm font-medium text-text-dark">
-                      {pillar.items.map((item) => (
-                        <li class="flex items-start gap-2">
-                          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-brand-orange" aria-hidden="true"></span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-
-    <!-- Incubation Centres Grid -->
-    <div class="mt-16 border-t border-black/12 pt-14">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <!-- Incubation Backbone Redirect -->
+    <div class="mt-10 sm:mt-12">
+      <a
+        href={SUMMIT_INFO.ecellWebsiteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex flex-col justify-between gap-6 border border-black/12 bg-bg-light p-6 transition-colors duration-300 hover:border-brand-orange sm:flex-row sm:items-center sm:p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+      >
         <div>
           <p class="text-xs font-semibold tracking-[0.16em] text-brand-orange uppercase">
             Institutional Incubation Backbone
@@ -156,31 +74,17 @@ import {
           <h3 class="mt-2 font-display text-2xl font-bold tracking-tight text-text-dark sm:text-3xl">
             CIIE &amp; Partner Incubators at IIT (BHU)
           </h3>
+          <p class="mt-2 max-w-2xl text-xs leading-relaxed text-muted-dark sm:text-sm">
+            Coordinating deep-tech, agri-business, data analytics, CSR, and IoT incubation under one
+            institutional roof. Explore full details of our incubators and startups on the E-Cell
+            IIT (BHU) portal.
+          </p>
         </div>
-        <p class="max-w-md text-xs leading-relaxed text-muted-dark sm:text-sm">
-          Coordinating deep-tech, agri-business, data analytics, CSR, and IoT incubation under one
-          institutional roof.
-        </p>
-      </div>
-
-      <div class="mt-8 grid grid-cols-1 gap-px border border-black/12 bg-black/12 md:grid-cols-2 lg:grid-cols-3">
-        {
-          INCUBATION_CENTRES.map((centre) => (
-            <article class="flex flex-col justify-between bg-surface-light p-6">
-              <div>
-                <p class="text-[11px] font-semibold tracking-[0.12em] text-brand-orange uppercase">
-                  {centre.role}
-                </p>
-                <h4 class="mt-2 font-display text-lg font-bold text-text-dark">
-                  {centre.shortName}
-                </h4>
-                <p class="mt-1 text-xs font-medium text-muted-dark">{centre.name}</p>
-                <p class="mt-3 text-sm leading-relaxed text-text-dark/75">{centre.description}</p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
+        <span class="btn-secondary-light shrink-0 rounded-sm px-5 py-3 text-xs uppercase group-hover:border-brand-orange group-hover:text-brand-orange">
+          <span>Explore on E-Cell IIT (BHU)</span>
+          <Icon name="ArrowUpRight" size={15} />
+        </span>
+      </a>
     </div>
 
     <!-- Alumni & Student Startup Track Record -->
@@ -209,7 +113,7 @@ import {
           Active Student &amp; Recent Alumni Ventures
         </p>
         <p class="mt-2 text-sm text-text-light/75">
-          Supported through E-Cell’s 30+ active campus startup pipeline:
+          Supported through E-Cell’s 20+ active campus startup pipeline:
         </p>
         <div class="mt-4 flex flex-wrap gap-2">
           {
@@ -224,27 +128,3 @@ import {
     </div>
   </div>
 </section>
-
-<script>
-  const ecoTabs = document.querySelectorAll<HTMLButtonElement>('[data-eco-tab]');
-  const ecoPanels = document.querySelectorAll<HTMLElement>('[data-eco-panel]');
-
-  ecoTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.ecoTab;
-      ecoTabs.forEach((t) => {
-        const active = t.dataset.ecoTab === target;
-        t.setAttribute('aria-selected', String(active));
-        t.classList.toggle('bg-bg-dark', active);
-        t.classList.toggle('border-bg-dark', active);
-        t.classList.toggle('text-text-light', active);
-        t.classList.toggle('bg-bg-light', !active);
-        t.classList.toggle('border-black/12', !active);
-        t.classList.toggle('text-text-dark', !active);
-      });
-      ecoPanels.forEach((panel) => {
-        panel.classList.toggle('hidden', panel.dataset.ecoPanel !== target);
-      });
-    });
-  });
-</script>
