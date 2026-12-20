@@ -23,6 +23,8 @@ function getStartupLogo(slug: string): ImageMetadata | undefined {
 
 const alumniRowOne = PROMINENT_ALUMNI_STARTUPS.slice(0, 8);
 const alumniRowTwo = PROMINENT_ALUMNI_STARTUPS.slice(8);
+const studentRowOne = STUDENT_RECENT_STARTUPS.slice(0, 8);
+const studentRowTwo = STUDENT_RECENT_STARTUPS.slice(8);
 ---
 
 <section id="ecosystem" class="border-t border-black/10 bg-surface-light py-20 text-text-dark sm:py-24 lg:py-28">
@@ -123,38 +125,39 @@ const alumniRowTwo = PROMINENT_ALUMNI_STARTUPS.slice(8);
         </div>
 
         <!-- Row 1: Floating Left -->
-        <div class="startup-marquee-viewport mt-6 py-2">
+        <div class="startup-marquee-viewport mt-5 py-2.5 md:mt-6 md:py-2">
           <div class="startup-marquee-track startup-marquee-left">
             {
               [false, true].map((isClone) => (
                 <div
-                  class:list={['flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4', isClone && 'startup-marquee-clone']}
+                  class:list={['flex shrink-0 items-center gap-2.5 pr-2.5 md:gap-4 md:pr-4', isClone && 'startup-marquee-clone']}
                   aria-hidden={isClone ? 'true' : undefined}
                 >
                   {alumniRowOne.map((s, idx) => {
                     const logo = getStartupLogo(s.slug);
                     return (
                       <div
-                        class="startup-float-card flex shrink-0 items-center gap-3 border border-white/14 bg-surface-dark px-3 py-2.5 transition-colors hover:border-brand-orange/60 sm:px-4 sm:py-3"
+                        class="startup-float-card flex shrink-0 items-center gap-2.5 border border-white/14 bg-surface-dark px-2.5 py-2 transition-colors hover:border-brand-orange/60 md:gap-3 md:px-4 md:py-3"
                         style={`animation-delay: ${(idx % 4) * -1.05}s;`}
                       >
-                        <div class="flex h-10 w-12 shrink-0 items-center justify-center rounded-sm bg-surface-light p-1.5 sm:h-11 sm:w-14">
+                        <div class="flex h-9 w-10 shrink-0 items-center justify-center rounded-sm bg-surface-light p-1 md:h-11 md:w-14 md:p-1.5">
                           {logo && (
                             <Image
                               src={logo}
                               alt={isClone ? '' : `${s.name} logo`}
                               width={96}
                               height={48}
-                              loading="lazy"
+                              loading="eager"
+                              decoding="async"
                               class="max-h-full max-w-full object-contain"
                             />
                           )}
                         </div>
                         <div class="pr-1">
-                          <p class="font-display text-xs font-bold whitespace-nowrap text-text-light sm:text-sm">
+                          <p class="font-display text-xs font-bold whitespace-nowrap text-text-light md:text-sm">
                             {s.name}
                           </p>
-                          <p class="text-[10px] whitespace-nowrap text-muted sm:text-[11px]">
+                          <p class="text-[10px] whitespace-nowrap text-muted md:text-[11px]">
                             {s.sector}
                           </p>
                         </div>
@@ -168,38 +171,39 @@ const alumniRowTwo = PROMINENT_ALUMNI_STARTUPS.slice(8);
         </div>
 
         <!-- Row 2: Floating Right -->
-        <div class="startup-marquee-viewport mt-2 py-2">
+        <div class="startup-marquee-viewport mt-1.5 py-2.5 md:mt-2 md:py-2">
           <div class="startup-marquee-track startup-marquee-right">
             {
               [false, true].map((isClone) => (
                 <div
-                  class:list={['flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4', isClone && 'startup-marquee-clone']}
+                  class:list={['flex shrink-0 items-center gap-2.5 pr-2.5 md:gap-4 md:pr-4', isClone && 'startup-marquee-clone']}
                   aria-hidden={isClone ? 'true' : undefined}
                 >
                   {alumniRowTwo.map((s, idx) => {
                     const logo = getStartupLogo(s.slug);
                     return (
                       <div
-                        class="startup-float-card flex shrink-0 items-center gap-3 border border-white/14 bg-surface-dark px-3 py-2.5 transition-colors hover:border-brand-orange/60 sm:px-4 sm:py-3"
+                        class="startup-float-card flex shrink-0 items-center gap-2.5 border border-white/14 bg-surface-dark px-2.5 py-2 transition-colors hover:border-brand-orange/60 md:gap-3 md:px-4 md:py-3"
                         style={`animation-delay: ${((idx + 2) % 4) * -1.05}s;`}
                       >
-                        <div class="flex h-10 w-12 shrink-0 items-center justify-center rounded-sm bg-surface-light p-1.5 sm:h-11 sm:w-14">
+                        <div class="flex h-9 w-10 shrink-0 items-center justify-center rounded-sm bg-surface-light p-1 md:h-11 md:w-14 md:p-1.5">
                           {logo && (
                             <Image
                               src={logo}
                               alt={isClone ? '' : `${s.name} logo`}
                               width={96}
                               height={48}
-                              loading="lazy"
+                              loading="eager"
+                              decoding="async"
                               class="max-h-full max-w-full object-contain"
                             />
                           )}
                         </div>
                         <div class="pr-1">
-                          <p class="font-display text-xs font-bold whitespace-nowrap text-text-light sm:text-sm">
+                          <p class="font-display text-xs font-bold whitespace-nowrap text-text-light md:text-sm">
                             {s.name}
                           </p>
-                          <p class="text-[10px] whitespace-nowrap text-muted sm:text-[11px]">
+                          <p class="text-[10px] whitespace-nowrap text-muted md:text-[11px]">
                             {s.sector}
                           </p>
                         </div>
@@ -229,34 +233,119 @@ const alumniRowTwo = PROMINENT_ALUMNI_STARTUPS.slice(8);
           </span>
         </div>
 
-        <div class="startup-marquee-viewport mt-5 py-2">
+        <!-- Mobile 2-Row Opposing Student Startup Streams (< md) -->
+        <div class="mt-4 space-y-1.5 md:hidden">
+          <div class="startup-marquee-viewport py-2">
+            <div class="startup-marquee-track startup-marquee-student">
+              {
+                [false, true].map((isClone) => (
+                  <div
+                    class:list={['flex shrink-0 items-center gap-2.5 pr-2.5', isClone && 'startup-marquee-clone']}
+                    aria-hidden={isClone ? 'true' : undefined}
+                  >
+                    {studentRowOne.map((s, idx) => {
+                      const logo = getStartupLogo(s.slug);
+                      return (
+                        <div
+                          class="startup-float-card flex shrink-0 items-center gap-2 border border-brand-orange/35 bg-brand-orange/[0.06] px-2.5 py-1.5 transition-colors hover:border-brand-orange"
+                          style={`animation-delay: ${(idx % 4) * -1.1}s;`}
+                        >
+                          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-surface-light p-1">
+                            {logo && (
+                              <Image
+                                src={logo}
+                                alt={isClone ? '' : `${s.name} logo`}
+                                width={72}
+                                height={72}
+                                loading="eager"
+                                decoding="async"
+                                class="max-h-full max-w-full object-contain"
+                              />
+                            )}
+                          </div>
+                          <span class="pr-1 font-display text-xs font-semibold whitespace-nowrap text-text-light">
+                            {s.name}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="startup-marquee-viewport py-2">
+            <div class="startup-marquee-track startup-marquee-right">
+              {
+                [false, true].map((isClone) => (
+                  <div
+                    class:list={['flex shrink-0 items-center gap-2.5 pr-2.5', isClone && 'startup-marquee-clone']}
+                    aria-hidden={isClone ? 'true' : undefined}
+                  >
+                    {studentRowTwo.map((s, idx) => {
+                      const logo = getStartupLogo(s.slug);
+                      return (
+                        <div
+                          class="startup-float-card flex shrink-0 items-center gap-2 border border-brand-orange/35 bg-brand-orange/[0.06] px-2.5 py-1.5 transition-colors hover:border-brand-orange"
+                          style={`animation-delay: ${((idx + 2) % 4) * -1.1}s;`}
+                        >
+                          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-surface-light p-1">
+                            {logo && (
+                              <Image
+                                src={logo}
+                                alt={isClone ? '' : `${s.name} logo`}
+                                width={72}
+                                height={72}
+                                loading="eager"
+                                decoding="async"
+                                class="max-h-full max-w-full object-contain"
+                              />
+                            )}
+                          </div>
+                          <span class="pr-1 font-display text-xs font-semibold whitespace-nowrap text-text-light">
+                            {s.name}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Single Student Startup Stream (unchanged on >= md) -->
+        <div class="startup-marquee-viewport mt-5 hidden py-2 md:block">
           <div class="startup-marquee-track startup-marquee-student">
             {
               [false, true].map((isClone) => (
                 <div
-                  class:list={['flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4', isClone && 'startup-marquee-clone']}
+                  class:list={['flex shrink-0 items-center gap-4 pr-4', isClone && 'startup-marquee-clone']}
                   aria-hidden={isClone ? 'true' : undefined}
                 >
                   {STUDENT_RECENT_STARTUPS.map((s, idx) => {
                     const logo = getStartupLogo(s.slug);
                     return (
                       <div
-                        class="startup-float-card flex shrink-0 items-center gap-2.5 border border-brand-orange/35 bg-brand-orange/[0.06] px-3 py-2 transition-colors hover:border-brand-orange sm:px-3.5 sm:py-2.5"
+                        class="startup-float-card flex shrink-0 items-center gap-2.5 border border-brand-orange/35 bg-brand-orange/[0.06] px-3.5 py-2.5 transition-colors hover:border-brand-orange"
                         style={`animation-delay: ${(idx % 5) * -0.85}s;`}
                       >
-                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-surface-light p-1 sm:h-10 sm:w-10">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-surface-light p-1">
                           {logo && (
                             <Image
                               src={logo}
                               alt={isClone ? '' : `${s.name} logo`}
                               width={72}
                               height={72}
-                              loading="lazy"
+                              loading="eager"
+                              decoding="async"
                               class="max-h-full max-w-full object-contain"
                             />
                           )}
                         </div>
-                        <span class="pr-1 font-display text-xs font-semibold whitespace-nowrap text-text-light sm:text-sm">
+                        <span class="pr-1 font-display text-sm font-semibold whitespace-nowrap text-text-light">
                           {s.name}
                         </span>
                       </div>

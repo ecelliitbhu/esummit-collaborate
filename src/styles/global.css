@@ -175,6 +175,15 @@
   }
 }
 
+@keyframes startup-float-mobile {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
 .startup-marquee-viewport {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
@@ -185,6 +194,8 @@
   display: flex;
   width: max-content;
   will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .startup-marquee-left {
@@ -200,12 +211,39 @@
 }
 
 .startup-marquee-viewport:hover .startup-marquee-track,
+.startup-marquee-viewport:active .startup-marquee-track,
 .startup-marquee-viewport:focus-within .startup-marquee-track {
   animation-play-state: paused;
 }
 
 .startup-float-card {
   animation: startup-float 4.2s ease-in-out infinite;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+@media (max-width: 767px) {
+  .startup-marquee-viewport {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .startup-marquee-left {
+    animation-duration: 30s;
+  }
+
+  .startup-marquee-right {
+    animation-duration: 32s;
+  }
+
+  .startup-marquee-student {
+    animation-duration: 28s;
+  }
+
+  .startup-float-card {
+    animation-name: startup-float-mobile;
+    animation-duration: 5.2s;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
