@@ -5,7 +5,7 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
 
 <section
   id="sponsorship"
-  class="bg-bg-dark bg-editorial-grid-dark pt-20 pb-12 text-text-light sm:pt-24 sm:pb-16 lg:pt-28"
+  class="border-b border-white/12 bg-bg-dark bg-editorial-grid-dark py-20 text-text-light sm:py-24 lg:py-28"
 >
   <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
     <!-- Section Header -->
@@ -18,8 +18,8 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
           Corporate Partnership Tiers
         </h2>
         <p class="mt-3 max-w-2xl text-sm leading-relaxed text-text-light/78 sm:text-base">
-          Three structured sponsorship tiers designed for flagship event ownership, pre-event
-          startup access, physical campus footprint, and national media visibility.
+          Three structured sponsorship tiers designed for flagship event ownership, startup access,
+          physical campus footprint, and national media visibility.
         </p>
       </div>
 
@@ -43,8 +43,155 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
       </div>
     </div>
 
-    <!-- 3 Sponsorship Panels -->
-    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <!-- Mobile Side-by-Side Sponsorship Comparison (< lg) -->
+    <div class="mt-8 overflow-x-auto border border-white/14 bg-surface-dark lg:hidden">
+      <table class="w-full table-fixed border-collapse text-left">
+        <thead>
+          <tr class="border-b border-white/14 bg-bg-dark">
+            <th scope="col" class="w-[34%] px-2.5 py-3.5 font-display text-[10px] font-bold tracking-[0.12em] text-muted uppercase">
+              Tier
+            </th>
+            {
+              SPONSORSHIP_TIERS.map((tier) => (
+                <th
+                  scope="col"
+                  class:list={[
+                    'w-[22%] border-l border-white/12 px-1.5 py-3.5 text-center align-top',
+                    tier.featured && 'bg-brand-orange/8',
+                  ]}
+                >
+                  <span
+                    class:list={[
+                      'block font-display text-[10px] font-bold tracking-[0.06em] uppercase',
+                      tier.featured ? 'text-brand-orange' : 'text-text-light',
+                    ]}
+                  >
+                    {tier.name.replace(' Sponsor', '')}
+                  </span>
+                  <span class="mt-1 block tabular-nums-display text-[11px] font-bold text-text-light">
+                    {tier.price}
+                  </span>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10 text-[11px]">
+          <tr>
+            <th scope="row" class="px-2.5 py-3 font-medium text-text-light/90">
+              Event Association
+            </th>
+            {
+              SPONSORSHIP_TIERS.map((tier) => (
+                <td
+                  class:list={[
+                    'border-l border-white/10 px-1.5 py-3 text-center align-top text-[10px] leading-snug text-text-light/85',
+                    tier.featured && 'bg-brand-orange/[0.04]',
+                  ]}
+                >
+                  {tier.eventAssociation}
+                </td>
+              ))
+            }
+          </tr>
+          <tr>
+            <th scope="row" class="px-2.5 py-3 font-medium text-text-light/90">
+              Stall Space
+            </th>
+            {
+              SPONSORSHIP_TIERS.map((tier) => (
+                <td
+                  class:list={[
+                    'border-l border-white/10 px-1.5 py-3 text-center align-middle text-[10px] font-semibold text-brand-orange',
+                    tier.featured && 'bg-brand-orange/[0.04]',
+                  ]}
+                >
+                  {tier.stallSpace}
+                </td>
+              ))
+            }
+          </tr>
+          <tr>
+            <th scope="row" class="px-2.5 py-3 font-medium text-text-light/90">
+              Participant Leads
+            </th>
+            {
+              SPONSORSHIP_TIERS.map((tier) => (
+                <td
+                  class:list={[
+                    'border-l border-white/10 px-1.5 py-3 text-center align-middle text-[10px] leading-snug text-text-light/85',
+                    tier.featured && 'bg-brand-orange/[0.04]',
+                  ]}
+                >
+                  {tier.leadScope}
+                </td>
+              ))
+            }
+          </tr>
+          {
+            SPONSORSHIP_TIERS[0].highlights.map((highlight, idx) => (
+              <tr>
+                <th scope="row" class="px-2.5 py-2.5 font-medium leading-snug text-text-light/85">
+                  {highlight.label}
+                </th>
+                {SPONSORSHIP_TIERS.map((tier) => {
+                  const included = tier.highlights[idx]?.included;
+                  return (
+                    <td
+                      class:list={[
+                        'border-l border-white/10 px-1.5 py-2.5 text-center align-middle',
+                        tier.featured && 'bg-brand-orange/[0.04]',
+                      ]}
+                    >
+                      {included ? (
+                        <span class="inline-flex items-center justify-center text-brand-orange">
+                          <Icon name="Check" size={14} />
+                          <span class="sr-only">Included</span>
+                        </span>
+                      ) : (
+                        <span class="inline-flex items-center justify-center text-muted/60">
+                          <Icon name="Minus" size={14} />
+                          <span class="sr-only">Not included</span>
+                        </span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))
+          }
+          <tr class="bg-bg-dark/60">
+            <th scope="row" class="px-2.5 py-3 font-display text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
+              Enquire
+            </th>
+            {
+              SPONSORSHIP_TIERS.map((tier) => (
+                <td
+                  class:list={[
+                    'border-l border-white/10 px-1.5 py-3 text-center align-middle',
+                    tier.featured && 'bg-brand-orange/[0.04]',
+                  ]}
+                >
+                  <a
+                    href="#contact-form"
+                    data-select-tier={`${tier.name} (${tier.price})`}
+                    class:list={[
+                      'inline-flex w-full items-center justify-center rounded-sm px-1.5 py-2 text-[10px] font-bold uppercase',
+                      tier.featured ? 'btn-primary' : 'btn-secondary-dark',
+                    ]}
+                  >
+                    Enquire
+                  </a>
+                </td>
+              ))
+            }
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Desktop 3 Sponsorship Panels (unchanged on >= lg) -->
+    <div class="hidden lg:mt-10 lg:grid lg:grid-cols-3 lg:gap-6">
       {
         SPONSORSHIP_TIERS.map((tier) => (
           <article
@@ -83,12 +230,6 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
                   </dt>
                   <dd class="mt-0.5 font-medium text-text-light">{tier.eventAssociation}</dd>
                 </div>
-                <div>
-                  <dt class="font-semibold tracking-[0.08em] text-muted uppercase">
-                    Pre-Event Association
-                  </dt>
-                  <dd class="mt-0.5 font-medium text-text-light">{tier.preEventAssociation}</dd>
-                </div>
                 <div class="grid grid-cols-2 gap-3 pt-1">
                   <div>
                     <dt class="font-semibold tracking-[0.08em] text-muted uppercase">
@@ -108,11 +249,23 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
               </dl>
 
               <!-- Bullet Benefits -->
-              <ul class="mt-5 space-y-2.5 text-xs leading-relaxed text-text-light/82 sm:text-[13px]">
+              <ul class="mt-5 space-y-2.5 text-xs leading-relaxed sm:text-[13px]">
                 {tier.highlights.map((h) => (
-                  <li class="flex items-start gap-2.5">
-                    <Icon name="Check" size={15} class="mt-0.5 shrink-0 text-brand-orange" />
-                    <span>{h}</span>
+                  <li
+                    class:list={[
+                      'flex items-start gap-2.5',
+                      h.included ? 'text-text-light/85' : 'text-muted/65',
+                    ]}
+                  >
+                    {h.included ? (
+                      <Icon name="Check" size={15} class="mt-0.5 shrink-0 text-brand-orange" />
+                    ) : (
+                      <Icon name="Minus" size={15} class="mt-0.5 shrink-0 text-muted/60" />
+                    )}
+                    <span class:list={[!h.included && 'line-through']}>
+                      {h.label}
+                      {!h.included && <span class="sr-only"> (Not included)</span>}
+                    </span>
                   </li>
                 ))}
               </ul>

@@ -11,7 +11,7 @@ export function initSiteAnimations(): void {
     requestAnimationFrame(() => ScrollTrigger.refresh());
   };
   document
-    .querySelectorAll('[data-eco-tab], [data-event-filter], [data-edition-tab], [data-sponsor-filter]')
+    .querySelectorAll('[data-edition-tab], [data-sponsor-filter]')
     .forEach((btn) => btn.addEventListener('click', refreshTriggers));
 
   mm.add('(prefers-reduced-motion: reduce)', () => {

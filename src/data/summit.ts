@@ -13,6 +13,7 @@ export const SUMMIT_INFO = {
   dates: '05–07 March 2027',
   datesShort: '05–07 MAR 2027',
   studentPortalUrl: 'https://esummit.ecelliitbhu.in/',
+  eventsPortalUrl: 'https://esummit.ecelliitbhu.in/events',
   ecellWebsiteUrl: 'https://ecelliitbhu.in/',
   description:
     'Corporate partnership and sponsorship portfolio for E-Summit ’27, the annual entrepreneurship festival of IIT (BHU), Varanasi.',

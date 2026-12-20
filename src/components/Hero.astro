@@ -135,42 +135,55 @@ import { SUMMIT_INFO } from '../data/summit';
       <div class="lg:col-span-5">
         <div class="relative">
           <!-- Main Stage Photograph -->
-          <figure
-            data-hero-media
-            class="relative overflow-hidden border border-white/14 bg-surface-dark"
+          <a
+            href="#past-editions"
+            aria-label="View previous E-Summit editions and past guests"
+            class="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
           >
-            <Image
-              src={keynoteStage}
-              alt="Keynote address on the E-Summit stage at IIT (BHU), Varanasi"
-              width={900}
-              height={600}
-              loading="eager"
-              fetchpriority="high"
-              class="aspect-[4/3] w-full object-cover object-center lg:aspect-[5/4]"
-            />
-            <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent"
-              aria-hidden="true"
-            ></div>
-            <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
-              <div>
-                <p class="text-[10px] font-semibold tracking-[0.16em] text-brand-orange uppercase">
-                  Previous Edition Archive
-                </p>
-                <p class="mt-0.5 text-xs font-medium text-text-light/90 sm:text-sm">
-                  Keynote stage at E-Summit ’26, IIT (BHU)
-                </p>
-              </div>
-              <span class="hidden border border-white/20 bg-bg-dark/75 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-text-light uppercase sm:inline-block">
-                2,500+ Live Audience
-              </span>
-            </figcaption>
-          </figure>
+            <figure
+              data-hero-media
+              class="relative overflow-hidden border border-white/14 bg-surface-dark transition-colors duration-300 group-hover:border-brand-orange/60"
+            >
+              <Image
+                src={keynoteStage}
+                alt="Keynote address on the E-Summit stage at IIT (BHU), Varanasi"
+                width={900}
+                height={600}
+                loading="eager"
+                fetchpriority="high"
+                class="aspect-[4/3] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02] lg:aspect-[5/4]"
+              />
+              <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent"
+                aria-hidden="true"
+              ></div>
+              <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
+                <div>
+                  <p class="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand-orange uppercase">
+                    <span>Previous Edition Archive</span>
+                    <Icon
+                      name="ArrowDownRight"
+                      size={12}
+                      class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    />
+                  </p>
+                  <p class="mt-0.5 text-xs font-medium text-text-light/90 sm:text-sm">
+                    Keynote stage at E-Summit ’26, IIT (BHU)
+                  </p>
+                </div>
+                <span class="hidden border border-white/20 bg-bg-dark/75 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-text-light uppercase sm:inline-block">
+                  2,500+ Live Audience
+                </span>
+              </figcaption>
+            </figure>
+          </a>
 
           <!-- Secondary Architectural Inset (Desktop & Tablet) -->
-          <div
+          <a
+            href="#sponsorship"
             data-hero-inset
-            class="mt-4 grid grid-cols-12 items-center gap-4 border border-white/12 bg-surface-dark p-3 sm:p-3.5"
+            aria-label="Corporate Sponsorships Open — view sponsorship details below"
+            class="group mt-4 grid grid-cols-12 items-center gap-4 border border-white/12 bg-surface-dark p-3 transition-colors duration-300 hover:border-brand-orange/60 sm:p-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
           >
             <div class="col-span-4 overflow-hidden">
               <Image
@@ -179,19 +192,23 @@ import { SUMMIT_INFO } from '../data/summit';
                 width={320}
                 height={200}
                 loading="eager"
-                class="aspect-[16/10] w-full object-cover"
+                class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
             <div class="col-span-8">
-              <p class="text-[10px] font-semibold tracking-[0.15em] text-brand-orange uppercase">
-                Corporate Partnerships Open
+              <p class="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.15em] text-brand-orange uppercase">
+                <span>Corporate Sponsorships Open</span>
+                <Icon
+                  name="ArrowDownRight"
+                  size={12}
+                  class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                />
               </p>
               <p class="mt-1 text-xs leading-snug text-text-light/85 sm:text-[13px]">
-                Title (₹25L), Co-Title (₹20L) &amp; Associate (₹12L) tiers for brand positioning,
-                startup access, and campus engagement.
+                Partner with E-Summit ’27 for brand positioning, startup access, and campus engagement. Explore sponsorship opportunities below.
               </p>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </div>

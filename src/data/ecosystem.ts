@@ -17,10 +17,10 @@ export interface IncubatorCentre {
 }
 
 export const ECOSYSTEM_HIGHLIGHTS = [
-  { value: '1', label: 'Nodal Centre (CIIE)', detail: 'Coordinating 6 institutional incubators' },
-  { value: '100+', label: 'Incubated Startups', detail: 'Active deep-tech & commercial ventures' },
-  { value: '30+', label: 'Student Startups', detail: 'Supported directly on campus by E-Cell' },
-  { value: '35+', label: 'Prominent Alumni Ventures', detail: 'Unicorns & category leaders globally' },
+  { value: '1', label: 'Governing Central Body', detail: 'Centre for Innovation, Incubation & Entrepreneurship (CIIE)' },
+  { value: '6', label: 'Incubators', detail: 'Institutional & partner incubation centres at IIT (BHU)' },
+  { value: '750+', label: 'Alum Startups', detail: 'Alumni-founded ventures & category leaders globally' },
+  { value: '20+', label: 'Active Student Startups', detail: 'Supported directly on campus by E-Cell' },
 ] as const;
 
 export const ECOSYSTEM_SEGMENTS: EcosystemSegment[] = [

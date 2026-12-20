@@ -5,10 +5,10 @@ import { IMPACT_METRICS } from '../data/metrics';
 <section
   id="impact"
   aria-label="Verified E-Summit impact and historical scale"
-  class="border-y border-white/12 bg-surface-dark py-14 sm:py-16 lg:py-20"
+  class="border-y border-white/12 bg-surface-dark py-10 sm:py-16 lg:py-20"
 >
   <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
-    <div class="mb-8 flex flex-col justify-between gap-3 sm:mb-10 md:flex-row md:items-end">
+    <div class="mb-6 flex flex-col justify-between gap-3 sm:mb-10 md:flex-row md:items-end">
       <div>
         <p class="text-xs font-semibold tracking-[0.18em] text-brand-orange uppercase">
           01 / Measured Scale
@@ -23,35 +23,35 @@ import { IMPACT_METRICS } from '../data/metrics';
       </p>
     </div>
 
-    <div class="grid grid-cols-1 border-t border-white/12 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-4 border-t border-white/12 sm:grid-cols-2 lg:grid-cols-4">
       {
         IMPACT_METRICS.map((metric, idx) => (
           <article
             data-impact-card
             class:list={[
-              'border-b border-white/12 py-7 sm:py-8 lg:border-b-0',
-              idx % 2 === 0 ? 'sm:pr-6 lg:pr-8' : 'sm:pl-6 lg:px-8',
-              idx > 0 && idx < 4 ? 'lg:border-l lg:border-white/12 lg:px-8' : '',
-              idx === 0 ? 'lg:pl-0 lg:pr-8' : '',
-              idx === 3 ? 'lg:pr-0' : '',
+              'py-4 sm:border-b sm:border-white/12 sm:py-8 lg:border-b-0',
+              idx === 0 && 'pr-2 sm:pr-6 lg:pl-0 lg:pr-8',
+              idx === 1 && 'border-l border-white/12 px-2 sm:border-l-0 sm:pl-6 sm:pr-0 lg:border-l lg:px-8',
+              idx === 2 && 'border-l border-white/12 px-2 sm:border-l-0 sm:pl-0 sm:pr-6 lg:border-l lg:px-8',
+              idx === 3 && 'border-l border-white/12 pl-2 sm:border-l-0 sm:pl-6 lg:border-l lg:pl-8 lg:pr-0',
             ]}
           >
-            <p class="text-[11px] font-semibold tracking-[0.14em] text-brand-orange uppercase">
+            <p class="hidden text-[11px] font-semibold tracking-[0.14em] text-brand-orange uppercase sm:block">
               {metric.scope}
             </p>
-            <div class="mt-3 flex items-baseline gap-1">
+            <div class="flex items-baseline gap-1 sm:mt-3">
               <span
                 data-count-target={metric.target}
                 data-count-suffix={metric.suffix}
-                class="tabular-nums-display text-4xl font-bold tracking-[-0.03em] text-text-light sm:text-5xl xl:text-[3.5rem]"
+                class="tabular-nums-display text-lg font-bold tracking-[-0.03em] text-text-light sm:text-5xl xl:text-[3.5rem]"
               >
                 {metric.target.toLocaleString('en-IN')}{metric.suffix}
               </span>
             </div>
-            <h3 class="mt-2 font-display text-base font-semibold text-text-light sm:text-lg">
+            <h3 class="mt-1 font-display text-[11px] leading-tight font-semibold text-text-light/90 sm:mt-2 sm:text-lg sm:text-text-light">
               {metric.label}
             </h3>
-            <p class="mt-2 text-xs leading-relaxed text-muted sm:text-[13px]">
+            <p class="mt-2 hidden text-xs leading-relaxed text-muted sm:block sm:text-[13px]">
               {metric.detail}
             </p>
           </article>
