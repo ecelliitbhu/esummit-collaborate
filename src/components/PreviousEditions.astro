@@ -8,7 +8,9 @@ import {
   SPEAKERS_2026,
 } from '../data/speakers';
 import e26AshneerStage from '../assets/photos/keynote-26-ashneer.png';
+import e26AmanStage from '../assets/photos/keynote-26-aman.png';
 import e26SharkPanel from '../assets/photos/shark-tank-panel-2.png';
+import e26SharkPanel3 from '../assets/photos/shark-tank-panel-3.png';
 import e25Lamp from '../assets/photos/e25-lamp-lighting.png';
 import e25Winners from '../assets/photos/e25-winners-check.png';
 import e25DharamveerKeynote from '../assets/photos/keynote-25-dharamveer.png';
@@ -65,8 +67,8 @@ function getSpeakerPhoto(slug?: string): ImageMetadata | undefined {
 
     <!-- Edition 2026 Panel -->
     <div data-edition-panel="2026" role="tabpanel" class="mt-10">
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div class="border border-black/12 bg-surface-light p-6 lg:col-span-5">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div class="border border-black/12 bg-surface-light p-6 lg:sticky lg:top-24 lg:col-span-5">
           <span class="text-[11px] font-semibold tracking-[0.15em] text-brand-orange uppercase">
             E-Summit ’26 Archive
           </span>
@@ -81,18 +83,57 @@ function getSpeakerPhoto(slug?: string): ImageMetadata | undefined {
               src={e26AshneerStage}
               alt="Ashneer Grover during keynote session at E-Summit '26"
               width={360}
-              height={320}
+              height={270}
               loading="lazy"
               class="aspect-[4/3] w-full border border-black/10 object-cover"
             />
             <Image
               src={e26SharkPanel}
               alt="Shark Tank India founders panel on stage at E-Summit '26"
-              width={400}
-              height={260}
+              width={360}
+              height={270}
               loading="lazy"
               class="aspect-[4/3] w-full border border-black/10 object-cover"
             />
+            <Image
+              src={e26AmanStage}
+              alt="Aman Gupta speaking during keynote interaction at E-Summit '26"
+              width={360}
+              height={270}
+              loading="lazy"
+              class="aspect-[4/3] w-full border border-black/10 object-cover object-top"
+            />
+            <Image
+              src={e26SharkPanel3}
+              alt="Founder recognition on stage at E-Summit '26"
+              width={360}
+              height={270}
+              loading="lazy"
+              class="aspect-[4/3] w-full border border-black/10 object-cover object-top"
+            />
+          </div>
+
+          <div data-stat-group class="mt-6 grid grid-cols-2 gap-4 border-t border-black/10 pt-5">
+            <div data-stat-card class="relative pt-2">
+              <span data-stat-bar aria-hidden="true" class="absolute top-0 left-0 h-[2px] w-8 origin-left bg-brand-orange" />
+              <p data-stat-number class="tabular-nums-display text-xl font-bold text-brand-orange">2,500+</p>
+              <p class="mt-0.5 text-[11px] text-muted-dark">Keynote Attendees</p>
+            </div>
+            <div data-stat-card class="relative pt-2">
+              <span data-stat-bar aria-hidden="true" class="absolute top-0 left-0 h-[2px] w-8 origin-left bg-brand-orange/70" />
+              <p data-stat-number class="tabular-nums-display text-xl font-bold text-text-dark">12+</p>
+              <p class="mt-0.5 text-[11px] text-muted-dark">Institutional VC Partners</p>
+            </div>
+            <div data-stat-card class="relative pt-2">
+              <span data-stat-bar aria-hidden="true" class="absolute top-0 left-0 h-[2px] w-8 origin-left bg-brand-orange/70" />
+              <p data-stat-number class="tabular-nums-display text-xl font-bold text-text-dark">5+</p>
+              <p class="mt-0.5 text-[11px] text-muted-dark">Shark Tank Founders</p>
+            </div>
+            <div data-stat-card class="relative pt-2">
+              <span data-stat-bar aria-hidden="true" class="absolute top-0 left-0 h-[2px] w-8 origin-left bg-brand-orange/70" />
+              <p data-stat-number class="tabular-nums-display text-xl font-bold text-text-dark">30+</p>
+              <p class="mt-0.5 text-[11px] text-muted-dark">Startup Expo Ventures</p>
+            </div>
           </div>
         </div>
 
@@ -145,7 +186,7 @@ function getSpeakerPhoto(slug?: string): ImageMetadata | undefined {
 
     <!-- Edition 2025 Panel -->
     <div data-edition-panel="2025" role="tabpanel" class="mt-10 hidden">
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <div class="grid grid-cols-2 gap-4 lg:col-span-5">
           <figure class="col-span-2 overflow-hidden border border-black/12 bg-surface-light">
             <Image

@@ -267,3 +267,13 @@
     animation: none !important;
   }
 }
+
+[data-stat-number] {
+  display: inline-block;
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease;
+}
+
+[data-stat-card]:hover [data-stat-number] {
+  transform: translateY(-2px);
+}

@@ -53,20 +53,33 @@ const studentRowTwo = STUDENT_RECENT_STARTUPS.slice(8);
       href={SUMMIT_INFO.ecellWebsiteUrl}
       target="_blank"
       rel="noopener noreferrer"
+      data-stat-group
       aria-label="Explore IIT (BHU)'s entrepreneurial ecosystem on E-Cell IIT (BHU)"
       class="group grid grid-cols-2 border-b border-black/12 transition-colors hover:bg-bg-light/60 lg:grid-cols-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
     >
       {
         ECOSYSTEM_HIGHLIGHTS.map((item, idx) => (
           <div
+            data-stat-card
             class:list={[
-              'py-6 sm:py-7',
+              'relative py-6 sm:py-7',
               idx % 2 === 0 ? 'pr-4 sm:pr-6' : 'border-l border-black/10 pl-4 sm:pl-6',
               idx >= 2 ? 'border-t border-black/10 lg:border-t-0' : '',
               idx > 0 ? 'lg:border-l lg:border-black/10 lg:px-6' : 'lg:pr-6',
             ]}
           >
-            <p class="tabular-nums-display text-3xl font-bold tracking-tight text-brand-orange sm:text-4xl">
+            <span
+              data-stat-bar
+              aria-hidden="true"
+              class:list={[
+                'absolute top-0 h-[2px] w-10 origin-left bg-brand-orange transition-all duration-300 group-hover:w-16',
+                idx === 0 ? 'left-0' : idx % 2 === 0 ? 'left-0 lg:left-6' : 'left-4 sm:left-6',
+              ]}
+            />
+            <p
+              data-stat-number
+              class="tabular-nums-display text-3xl font-bold tracking-tight text-brand-orange sm:text-4xl"
+            >
               {item.value}
             </p>
             <p class="mt-1.5 font-display text-sm font-bold text-text-dark transition-colors group-hover:text-brand-orange sm:text-base">
