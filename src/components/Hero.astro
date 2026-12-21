@@ -113,9 +113,9 @@ const heroSlides = [
           </span>
         </div>
 
-        <h1 class="font-display text-[3.1rem] leading-[0.94] font-bold tracking-[-0.035em] text-text-light sm:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.5rem]">
+        <h1 class="font-display text-[2.5rem] leading-[1.02] font-bold tracking-[-0.035em] text-text-light min-[390px]:text-[2.95rem] sm:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.5rem]">
           <span class="line-mask" aria-label="E-SUMMIT ’27">
-            <span data-hero-line class="block" aria-hidden="true">
+            <span data-hero-line class="block whitespace-nowrap" aria-hidden="true">
               <span data-hero-scramble="E-SUMMIT">E-SUMMIT</span>{' '}
               <span data-hero-scramble="’27" class="text-brand-orange">’27</span>
             </span>
@@ -219,14 +219,14 @@ const heroSlides = [
             class="group relative overflow-hidden border border-white/16 bg-surface-dark shadow-[0_24px_70px_rgba(0,0,0,0.65)] transition-colors duration-300 hover:border-brand-orange/65"
           >
             <!-- Top Stage Telemetry & Interactive Slide Bars -->
-            <div class="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 bg-gradient-to-b from-bg-dark/85 via-bg-dark/40 to-transparent px-4 pt-3.5 pb-6 sm:px-5">
-              <div class="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-text-light/85 uppercase">
-                <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+            <div class="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 bg-gradient-to-b from-bg-dark/85 via-bg-dark/45 to-transparent px-3 pt-2.5 pb-5 sm:gap-4 sm:px-5 sm:pt-3.5 sm:pb-6">
+              <div class="flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] tracking-[0.12em] text-text-light/85 uppercase sm:gap-2 sm:tracking-[0.16em]">
+                <span class="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-brand-orange"></span>
                 <span>Stage Feed</span>
                 <span class="text-white/30">/</span>
                 <span data-hero-counter class="text-brand-orange">01 / 04</span>
               </div>
-              <div class="flex items-center gap-1.5" role="group" aria-label="Stage showcase slides">
+              <div class="flex shrink-0 items-center gap-1 sm:gap-1.5" role="group" aria-label="Stage showcase slides">
                 {
                   heroSlides.map((slide, idx) => (
                     <button
@@ -234,15 +234,17 @@ const heroSlides = [
                       data-hero-dot={idx}
                       aria-label={`Show stage slide ${idx + 1}: ${slide.tag}`}
                       aria-pressed={idx === 0 ? 'true' : 'false'}
-                      class="relative h-1.5 w-7 cursor-pointer overflow-hidden rounded-full bg-white/25 transition-colors hover:bg-white/45 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-orange"
+                      class="flex cursor-pointer items-center py-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-orange"
                     >
-                      <span
-                        data-hero-dot-fill
-                        class:list={[
-                          'block h-full w-full origin-left rounded-full bg-brand-orange transition-transform duration-300',
-                          idx === 0 ? 'scale-x-100' : 'scale-x-0',
-                        ]}
-                      />
+                      <span class="block h-1.5 w-4 overflow-hidden rounded-full bg-white/25 transition-colors hover:bg-white/45 sm:w-7">
+                        <span
+                          data-hero-dot-fill
+                          class:list={[
+                            'block h-full w-full origin-left rounded-full bg-brand-orange transition-transform duration-300',
+                            idx === 0 ? 'scale-x-100' : 'scale-x-0',
+                          ]}
+                        />
+                      </span>
                     </button>
                   ))
                 }
@@ -269,7 +271,7 @@ const heroSlides = [
                         alt={slide.alt}
                         width={900}
                         height={600}
-                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        loading="eager"
                         fetchpriority={idx === 0 ? 'high' : 'auto'}
                         class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                       />

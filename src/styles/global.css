@@ -222,8 +222,12 @@
   animation: startup-marquee-left 42s linear infinite;
 }
 
-.startup-marquee-viewport:hover .startup-marquee-track,
-.startup-marquee-viewport:active .startup-marquee-track,
+@media (hover: hover) {
+  .startup-marquee-viewport:hover .startup-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
 .startup-marquee-viewport:focus-within .startup-marquee-track {
   animation-play-state: paused;
 }
@@ -295,12 +299,15 @@
     transform: translateX(-100%);
     opacity: 0;
   }
+
   15% {
     opacity: 1;
   }
+
   85% {
     opacity: 1;
   }
+
   100% {
     transform: translateX(100%);
     opacity: 0;
@@ -317,6 +324,7 @@
   0% {
     transform: translateX(-140%) skewX(-24deg);
   }
+
   35%,
   100% {
     transform: translateX(260%) skewX(-24deg);
@@ -347,8 +355,10 @@
   pointer-events: none;
 }
 
-.hero-stage-deck {
-  perspective: 1200px;
+@media (min-width: 1024px) {
+  .hero-stage-deck {
+    perspective: 1200px;
+  }
 }
 
 [data-stat-number] {

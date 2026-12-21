@@ -2,17 +2,22 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function initSiteAnimations(): void {
   const mm = gsap.matchMedia();
 
-  // Refresh ScrollTrigger positions whenever tabs/filters alter page height
+  // Refresh ScrollTrigger positions whenever tabs/filters, details accordions, or images alter page height
   const refreshTriggers = () => {
     requestAnimationFrame(() => ScrollTrigger.refresh());
   };
   document
     .querySelectorAll('[data-edition-tab], [data-sponsor-filter]')
     .forEach((btn) => btn.addEventListener('click', refreshTriggers));
+  document
+    .querySelectorAll('details')
+    .forEach((det) => det.addEventListener('toggle', refreshTriggers));
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 
   mm.add('(prefers-reduced-motion: reduce)', () => {
     gsap.set(
@@ -69,94 +74,114 @@ export function initSiteAnimations(): void {
       requestAnimationFrame(tick);
     };
 
-    document.querySelectorAll<HTMLElement>('[data-hero-scramble]').forEach((el, idx) => {
-      runScrambleDecode(el, 780, 120 + idx * 180);
-    });
+    if (window.innerWidth >= 640) {
+      document.querySelectorAll<HTMLElement>('[data-hero-scramble]').forEach((el, idx) => {
+        runScrambleDecode(el, 780, 120 + idx * 180);
+      });
+    }
 
+    const isDesktop = window.innerWidth >= 1024;
     const heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
     heroTl
       .from('[data-hero-meta]', {
         opacity: 0,
-        y: -16,
-        duration: 0.6,
+        y: -14,
+        duration: 0.55,
         clearProps: 'transform,opacity',
       })
       .from(
         '[data-hero-badge]',
         {
           opacity: 0,
-          x: -22,
-          scale: 0.94,
-          duration: 0.55,
-          clearProps: 'transform,opacity',
-        },
-        '-=0.38'
-      )
-      .from(
-        '[data-hero-line]',
-        {
-          yPercent: 112,
-          skewY: 3,
-          duration: 0.85,
-          stagger: 0.14,
-          clearProps: 'transform',
-        },
-        '-=0.32'
-      )
-      .from(
-        '[data-hero-sub], [data-hero-ctas]',
-        {
-          opacity: 0,
-          y: 22,
-          duration: 0.6,
-          stagger: 0.1,
-          clearProps: 'transform,opacity',
-        },
-        '-=0.45'
-      )
-      .from(
-        '[data-hero-foot]',
-        {
-          opacity: 0,
-          y: 16,
-          duration: 0.55,
+          x: isDesktop ? -22 : 0,
+          y: isDesktop ? 0 : 12,
+          scale: 0.96,
+          duration: 0.5,
           clearProps: 'transform,opacity',
         },
         '-=0.35'
       )
       .from(
-        '[data-hero-depth-2], [data-hero-depth-1]',
+        '[data-hero-line]',
+        {
+          yPercent: 108,
+          skewY: isDesktop ? 3 : 0,
+          duration: 0.8,
+          stagger: 0.12,
+          clearProps: 'transform',
+        },
+        '-=0.3'
+      )
+      .from(
+        '[data-hero-sub], [data-hero-ctas]',
         {
           opacity: 0,
-          y: 26,
-          scale: 0.94,
-          duration: 0.65,
+          y: 18,
+          duration: 0.55,
           stagger: 0.08,
           clearProps: 'transform,opacity',
         },
-        0.15
+        '-=0.4'
       )
       .from(
-        '[data-hero-media]',
+        '[data-hero-foot]',
         {
-          clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
-          scale: 1.06,
-          duration: 0.95,
-          clearProps: 'transform,clipPath',
+          opacity: 0,
+          y: 14,
+          duration: 0.5,
+          clearProps: 'transform,opacity',
         },
-        0.22
-      )
-      .from(
-        '[data-hero-inset]',
+        '-=0.32'
+      );
+
+    if (isDesktop) {
+      heroTl
+        .from(
+          '[data-hero-depth-2], [data-hero-depth-1]',
+          {
+            opacity: 0,
+            y: 26,
+            scale: 0.94,
+            duration: 0.65,
+            stagger: 0.08,
+            clearProps: 'transform,opacity',
+          },
+          0.15
+        )
+        .from(
+          '[data-hero-media]',
+          {
+            clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
+            scale: 1.06,
+            duration: 0.95,
+            clearProps: 'transform,clipPath',
+          },
+          0.22
+        );
+    } else {
+      heroTl.from(
+        '[data-hero-media]',
         {
           opacity: 0,
           y: 20,
-          duration: 0.6,
+          duration: 0.65,
           clearProps: 'transform,opacity',
         },
-        '-=0.4'
+        0.18
       );
+    }
+
+    heroTl.from(
+      '[data-hero-inset]',
+      {
+        opacity: 0,
+        y: 18,
+        duration: 0.55,
+        clearProps: 'transform,opacity',
+      },
+      '-=0.35'
+    );
 
     // 1B. Interactive Kinetic Constellation Canvas in Hero Background
     const heroCanvas = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
@@ -182,6 +207,7 @@ export function initSiteAnimations(): void {
 
         const initCanvas = () => {
           const rect = heroSection.getBoundingClientRect();
+          if (width > 0 && Math.abs(rect.width - width) < 2) return;
           width = rect.width;
           height = rect.height;
           dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -282,6 +308,7 @@ export function initSiteAnimations(): void {
         };
 
         const onPointerMove = (e: PointerEvent) => {
+          if (e.pointerType !== 'mouse') return;
           const rect = heroSection.getBoundingClientRect();
           pointer.x = e.clientX - rect.left;
           pointer.y = e.clientY - rect.top;
@@ -346,25 +373,41 @@ export function initSiteAnimations(): void {
           counterEl.textContent = `0${nextIdx + 1} / 0${slides.length}`;
         }
 
-        gsap.set(next, {
-          zIndex: 12,
-          opacity: 1,
-          pointerEvents: 'auto',
-          clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)',
-          scale: 1.06,
-        });
-        gsap.set(prev, { zIndex: 10 });
+        if (window.innerWidth >= 1024) {
+          gsap.set(next, {
+            zIndex: 12,
+            opacity: 1,
+            pointerEvents: 'auto',
+            clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)',
+            scale: 1.06,
+          });
+          gsap.set(prev, { zIndex: 10 });
 
-        gsap.to(next, {
-          clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-          scale: 1,
-          duration: 0.85,
-          ease: 'expo.inOut',
-          onComplete: () => {
-            gsap.set(prev, { zIndex: 0, opacity: 0, pointerEvents: 'none', clearProps: 'clipPath,scale' });
-            gsap.set(next, { zIndex: 10, clearProps: 'clipPath,scale' });
-          },
-        });
+          gsap.to(next, {
+            clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+            scale: 1,
+            duration: 0.85,
+            ease: 'expo.inOut',
+            onComplete: () => {
+              gsap.set(prev, { zIndex: 0, opacity: 0, pointerEvents: 'none', clearProps: 'clipPath,scale' });
+              gsap.set(next, { zIndex: 10, clearProps: 'clipPath,scale' });
+            },
+          });
+        } else {
+          gsap.set(next, { zIndex: 12, opacity: 0, scale: 1.03, pointerEvents: 'auto' });
+          gsap.set(prev, { zIndex: 10 });
+
+          gsap.to(next, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.55,
+            ease: 'power2.out',
+            onComplete: () => {
+              gsap.set(prev, { zIndex: 0, opacity: 0, pointerEvents: 'none', clearProps: 'scale,opacity' });
+              gsap.set(next, { zIndex: 10, clearProps: 'scale' });
+            },
+          });
+        }
       };
 
       const startCycle = () => {
@@ -408,7 +451,7 @@ export function initSiteAnimations(): void {
         }
       }
       const raw = (el.textContent || '').trim();
-      const match = raw.match(/^([^\d]*)([\d,]+)(.*)$/);
+      const match = raw.match(/^([^\d]*)([\d,]+)([^\d]*)$/);
       if (!match) return null;
       const target = Number(match[2].replace(/,/g, ''));
       if (Number.isNaN(target)) return null;
@@ -429,7 +472,6 @@ export function initSiteAnimations(): void {
       const { prefix, target, suffix } = parsed;
       const counter = { value: 0 };
       const duration = target <= 30 ? 0.95 : 1.45;
-      el.textContent = `${prefix}0${suffix}`;
 
       tl.to(
         counter,
@@ -437,6 +479,9 @@ export function initSiteAnimations(): void {
           value: target,
           duration,
           ease: 'power3.out',
+          onStart: () => {
+            el.textContent = `${prefix}0${suffix}`;
+          },
           onUpdate: () => {
             el.textContent = `${prefix}${Math.round(counter.value).toLocaleString('en-IN')}${suffix}`;
           },
@@ -470,7 +515,7 @@ export function initSiteAnimations(): void {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: group,
-          start: 'top 88%',
+          start: 'top 94%',
           once: true,
         },
       });
@@ -480,9 +525,9 @@ export function initSiteAnimations(): void {
           cards,
           {
             opacity: 0,
-            y: 18,
-            duration: 0.55,
-            stagger: 0.08,
+            y: 16,
+            duration: 0.5,
+            stagger: 0.06,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           },
@@ -496,18 +541,18 @@ export function initSiteAnimations(): void {
           { scaleX: 0 },
           {
             scaleX: 1,
-            duration: 0.75,
-            stagger: 0.08,
+            duration: 0.65,
+            stagger: 0.06,
             ease: 'power2.out',
             clearProps: 'transform',
           },
-          0.08
+          0.06
         );
       }
 
       numbers.forEach((numEl, idx) => {
         handledNumbers.add(numEl);
-        animateNumber(tl, numEl, idx * 0.08);
+        animateNumber(tl, numEl, idx * 0.06);
       });
     });
 
@@ -518,7 +563,7 @@ export function initSiteAnimations(): void {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: el,
-            start: 'top 88%',
+            start: 'top 94%',
             once: true,
           },
         });
@@ -527,14 +572,16 @@ export function initSiteAnimations(): void {
 
     // 3. Subtle Editorial Section Reveals
     gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+      if (el.offsetParent === null) return;
       gsap.from(el, {
         opacity: 0,
-        y: 20,
-        duration: 0.65,
+        y: 18,
+        duration: 0.6,
         ease: 'power2.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 86%',
+          start: 'top 94%',
           once: true,
         },
       });
