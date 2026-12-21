@@ -248,7 +248,7 @@ import { INSTITUTIONAL_CONTACTS, PRIMARY_CONTACTS } from '../data/contacts';
     const tier = String(data.get('tier') || '');
     const notes = String(data.get('notes') || '').trim();
 
-    const subject = encodeURIComponent(`E-Summit '27 Sponsorship Enquiry — ${org} (${tier})`);
+    const subject = encodeURIComponent(`E-Summit '27 Sponsorship Enquiry: ${org} (${tier})`);
     const body = encodeURIComponent(
       [
         `Hello E-Cell IIT (BHU) Sponsorship Team,`,

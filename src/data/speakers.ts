@@ -51,7 +51,7 @@ export const SPEAKERS_2025: SpeakerRecord[] = [
   { name: 'Dharamveer Singh Chouhan', role: 'Co-Founder & CEO', organization: 'Zo World & Zostel', edition: '2025', photoSlug: 'e25-dharamveer-chouhan' },
   { name: 'Dhruv Agarwala', role: 'Chief Executive Officer', organization: 'Housing.com', edition: '2025', photoSlug: 'e25-dhruv-agarwala' },
   { name: 'Kumar Bagrodia', role: 'Founder & Lead Neuroscientist', organization: 'NeuroLeap', edition: '2025', photoSlug: 'e25-kumar-bagrodia' },
-  { name: 'Kshitiz Aggarwal', role: 'Asia Lead — Data & AI', organization: 'Microsoft', edition: '2025', photoSlug: 'e25-kshitiz-aggarwal' },
+  { name: 'Kshitiz Aggarwal', role: 'Asia Lead, Data & AI', organization: 'Microsoft', edition: '2025', photoSlug: 'e25-kshitiz-aggarwal' },
   { name: 'Shashi Bhargava', role: 'Executive Vice President', organization: 'Datamatics', edition: '2025', photoSlug: 'e25-shashi-bhargava' },
   { name: 'Vishwas Jain', role: 'Senior Data Scientist', organization: 'MasterCard', edition: '2025', photoSlug: 'e25-vishwas-jain' },
   { name: 'Saurabh Singh', role: 'Partner / Director', organization: 'Trifecta Capital', edition: '2025', photoSlug: 'e25-saurabh-singh' },
