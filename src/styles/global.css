@@ -48,7 +48,11 @@
     color: var(--color-text-light);
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
   }
 
@@ -152,6 +156,7 @@
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -161,24 +166,31 @@
   0% {
     transform: translate3d(-50%, 0, 0);
   }
+
   100% {
     transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes startup-float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0);
   }
+
   50% {
     transform: translate3d(0, -5px, 0);
   }
 }
 
 @keyframes startup-float-mobile {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0);
   }
+
   50% {
     transform: translate3d(0, -3px, 0);
   }
@@ -266,6 +278,77 @@
   .startup-float-card {
     animation: none !important;
   }
+
+  .hero-laser-line,
+  .hero-emblem-ring,
+  .hero-cta-primary::after {
+    animation: none !important;
+  }
+
+  [data-hero-canvas] {
+    display: none !important;
+  }
+}
+
+@keyframes hero-laser-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-emblem-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-cta-shine {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  35%,
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+  }
+}
+
+.hero-laser-line {
+  background: linear-gradient(90deg, transparent, rgba(241, 119, 33, 0.9), rgba(247, 246, 242, 0.85), transparent);
+  animation: hero-laser-sweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.hero-emblem-ring {
+  animation: hero-emblem-spin 18s linear infinite;
+}
+
+.hero-cta-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -30%;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: hero-cta-shine 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-stage-deck {
+  perspective: 1200px;
 }
 
 [data-stat-number] {

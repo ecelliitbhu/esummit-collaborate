@@ -1,30 +1,82 @@
 ---
 import { Image } from 'astro:assets';
 import keynoteStage from '../assets/photos/keynote-26-crowd.png';
+import amanKeynote from '../assets/photos/keynote-26-aman.png';
+import mdpPitch from '../assets/photos/mdp-pitch-1.png';
+import cruiseDinner from '../assets/photos/cruise-dinner-1.png';
 import campusGate from '../assets/photos/about-gate-night.png';
 import summitEmblem from '../assets/logos/esummit27-emblem.png';
 import Icon from './Icon.astro';
 import { SUMMIT_INFO } from '../data/summit';
+
+const heroSlides = [
+  {
+    image: keynoteStage,
+    alt: 'Keynote address on the E-Summit stage at IIT (BHU), Varanasi',
+    tag: 'Previous Edition Archive',
+    caption: 'Keynote stage at E-Summit ’26, IIT (BHU)',
+    badge: '2,500+ Live Audience',
+  },
+  {
+    image: amanKeynote,
+    alt: 'Aman Gupta addressing founders during E-Summit at IIT (BHU)',
+    tag: 'Founder Keynotes',
+    caption: 'Unfiltered fireside dialogues with unicorn builders',
+    badge: '12+ Iconic Speakers',
+  },
+  {
+    image: mdpPitch,
+    alt: 'Founders pitching live to venture capital investors at Million Dollar Pitch',
+    tag: 'Million Dollar Pitch',
+    caption: 'Live institutional VC pitch sessions on campus',
+    badge: '21+ VC Partners',
+  },
+  {
+    image: cruiseDinner,
+    alt: 'Curated founder and investor networking evening at E-Summit IIT (BHU)',
+    tag: 'Cruise Networking',
+    caption: 'Private Varanasi riverfront deal-flow & CXO mixer',
+    badge: '8,000+ Attendees',
+  },
+];
 ---
 
 <section
   id="top"
   class="relative overflow-hidden bg-bg-dark bg-editorial-grid-dark pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
 >
+  <!-- Interactive Kinetic Constellation Field -->
+  <canvas
+    data-hero-canvas
+    class="pointer-events-none absolute inset-0 h-full w-full opacity-75"
+    aria-hidden="true"
+  ></canvas>
+
   <!-- Subtle ambient radial depth -->
   <div
-    class="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-brand-orange/12 blur-[140px]"
+    class="pointer-events-none absolute -top-24 right-0 h-[440px] w-[440px] rounded-full bg-brand-orange/14 blur-[140px]"
     aria-hidden="true"
   ></div>
 
-  <div class="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+  <!-- Architectural Ignition Laser Scanline -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-[76px] z-10 h-px overflow-hidden sm:top-[84px]"
+    aria-hidden="true"
+  >
+    <div class="hero-laser-line h-full w-1/2"></div>
+  </div>
+
+  <div data-hero-shell class="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
     <!-- Top Editorial Metadata Rule -->
     <div
       data-hero-meta
       class="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-4 text-xs tracking-[0.14em] text-muted uppercase"
     >
       <div class="flex items-center gap-3">
-        <span class="inline-block h-2 w-2 rounded-full bg-brand-orange"></span>
+        <span class="relative flex h-2.5 w-2.5 items-center justify-center">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-orange/75"></span>
+          <span class="relative inline-block h-2 w-2 rounded-full bg-brand-orange"></span>
+        </span>
         <span class="font-semibold text-text-light">{SUMMIT_INFO.organiser}</span>
       </div>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
@@ -37,15 +89,24 @@ import { SUMMIT_INFO } from '../data/summit';
     <div class="mt-10 grid grid-cols-1 items-end gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
       <!-- Left: Editorial Typography & Dual CTAs -->
       <div class="lg:col-span-7">
-        <div data-hero-badge class="mb-6 inline-flex items-center gap-3 border border-white/15 bg-surface-dark px-3.5 py-2">
-          <Image
-            src={summitEmblem}
-            alt="E-Summit '27 emblem"
-            width={28}
-            height={32}
-            loading="eager"
-            class="h-6 w-auto object-contain"
-          />
+        <div
+          data-hero-badge
+          class="mb-6 inline-flex items-center gap-3 border border-white/15 bg-surface-dark/90 px-3.5 py-2 backdrop-blur-sm"
+        >
+          <div class="relative flex h-7 w-7 items-center justify-center">
+            <span
+              class="hero-emblem-ring pointer-events-none absolute inset-0 rounded-full border border-dashed border-brand-orange/45"
+              aria-hidden="true"
+            ></span>
+            <Image
+              src={summitEmblem}
+              alt="E-Summit '27 emblem"
+              width={28}
+              height={32}
+              loading="eager"
+              class="relative h-5 w-auto object-contain"
+            />
+          </div>
           <span class="h-4 w-px bg-white/15" aria-hidden="true"></span>
           <span class="font-display text-xs font-semibold tracking-[0.2em] text-brand-orange uppercase">
             {SUMMIT_INFO.theme}
@@ -53,8 +114,11 @@ import { SUMMIT_INFO } from '../data/summit';
         </div>
 
         <h1 class="font-display text-[3.1rem] leading-[0.94] font-bold tracking-[-0.035em] text-text-light sm:text-[4.5rem] lg:text-[5.5rem] xl:text-[6.5rem]">
-          <span class="line-mask">
-            <span data-hero-line class="block">E-SUMMIT ’27</span>
+          <span class="line-mask" aria-label="E-SUMMIT ’27">
+            <span data-hero-line class="block" aria-hidden="true">
+              <span data-hero-scramble="E-SUMMIT">E-SUMMIT</span>{' '}
+              <span data-hero-scramble="’27" class="text-brand-orange">’27</span>
+            </span>
           </span>
           <span class="line-mask mt-2">
             <span
@@ -80,7 +144,8 @@ import { SUMMIT_INFO } from '../data/summit';
         <div data-hero-ctas class="mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4">
           <a
             href="#sponsorship"
-            class="btn-primary rounded-sm px-6 py-3.5 text-sm uppercase"
+            data-magnetic
+            class="hero-cta-primary btn-primary rounded-sm px-6 py-3.5 text-sm uppercase"
           >
             <span>Become a Sponsor</span>
             <Icon name="ArrowRight" size={16} />
@@ -88,6 +153,7 @@ import { SUMMIT_INFO } from '../data/summit';
 
           <a
             href="#about"
+            data-magnetic
             class="btn-secondary-dark rounded-sm px-6 py-3.5 text-sm"
           >
             <span>Explore the Summit</span>
@@ -131,59 +197,117 @@ import { SUMMIT_INFO } from '../data/summit';
         </div>
       </div>
 
-      <!-- Right: Composed Cinematic Photography -->
-      <div class="lg:col-span-5">
-        <div class="relative">
-          <!-- Main Stage Photograph -->
-          <a
-            href="#past-editions"
-            aria-label="View previous E-Summit editions and past guests"
-            class="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+      <!-- Right: Interactive 3D Layered & Morphing Stage Deck -->
+      <div class="hero-stage-deck lg:col-span-5">
+        <div data-hero-tilt class="relative">
+          <!-- Stacked 3D Depth Frames (visible behind active card) -->
+          <div
+            data-hero-depth-2
+            class="pointer-events-none absolute -inset-x-3 -top-3 bottom-6 hidden border border-white/10 bg-surface-dark/45 sm:block"
+            aria-hidden="true"
+          ></div>
+          <div
+            data-hero-depth-1
+            class="pointer-events-none absolute -inset-x-1.5 -top-1.5 bottom-3 hidden border border-brand-orange/25 bg-surface-dark/70 sm:block"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Active Morphing Stage Viewport -->
+          <div
+            data-hero-media
+            data-hero-stage-box
+            class="group relative overflow-hidden border border-white/16 bg-surface-dark shadow-[0_24px_70px_rgba(0,0,0,0.65)] transition-colors duration-300 hover:border-brand-orange/65"
           >
-            <figure
-              data-hero-media
-              class="relative overflow-hidden border border-white/14 bg-surface-dark transition-colors duration-300 group-hover:border-brand-orange/60"
+            <!-- Top Stage Telemetry & Interactive Slide Bars -->
+            <div class="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 bg-gradient-to-b from-bg-dark/85 via-bg-dark/40 to-transparent px-4 pt-3.5 pb-6 sm:px-5">
+              <div class="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-text-light/85 uppercase">
+                <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+                <span>Stage Feed</span>
+                <span class="text-white/30">/</span>
+                <span data-hero-counter class="text-brand-orange">01 / 04</span>
+              </div>
+              <div class="flex items-center gap-1.5" role="group" aria-label="Stage showcase slides">
+                {
+                  heroSlides.map((slide, idx) => (
+                    <button
+                      type="button"
+                      data-hero-dot={idx}
+                      aria-label={`Show stage slide ${idx + 1}: ${slide.tag}`}
+                      aria-pressed={idx === 0 ? 'true' : 'false'}
+                      class="relative h-1.5 w-7 cursor-pointer overflow-hidden rounded-full bg-white/25 transition-colors hover:bg-white/45 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-orange"
+                    >
+                      <span
+                        data-hero-dot-fill
+                        class:list={[
+                          'block h-full w-full origin-left rounded-full bg-brand-orange transition-transform duration-300',
+                          idx === 0 ? 'scale-x-100' : 'scale-x-0',
+                        ]}
+                      />
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <a
+              href="#past-editions"
+              aria-label="View previous E-Summit editions and past guests"
+              class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
             >
-              <Image
-                src={keynoteStage}
-                alt="Keynote address on the E-Summit stage at IIT (BHU), Varanasi"
-                width={900}
-                height={600}
-                loading="eager"
-                fetchpriority="high"
-                class="aspect-[4/3] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02] lg:aspect-[5/4]"
-              />
-              <div
-                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent"
-                aria-hidden="true"
-              ></div>
-              <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
-                <div>
-                  <p class="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand-orange uppercase">
-                    <span>Previous Edition Archive</span>
-                    <Icon
-                      name="ArrowDownRight"
-                      size={12}
-                      class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                    />
-                  </p>
-                  <p class="mt-0.5 text-xs font-medium text-text-light/90 sm:text-sm">
-                    Keynote stage at E-Summit ’26, IIT (BHU)
-                  </p>
-                </div>
-                <span class="hidden border border-white/20 bg-bg-dark/75 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-text-light uppercase sm:inline-block">
-                  2,500+ Live Audience
-                </span>
-              </figcaption>
-            </figure>
-          </a>
+              <div class="relative aspect-[4/3] w-full overflow-hidden lg:aspect-[5/4]">
+                {
+                  heroSlides.map((slide, idx) => (
+                    <figure
+                      data-hero-slide={idx}
+                      class:list={[
+                        'absolute inset-0 m-0 h-full w-full',
+                        idx === 0 ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0',
+                      ]}
+                    >
+                      <Image
+                        src={slide.image}
+                        alt={slide.alt}
+                        width={900}
+                        height={600}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        fetchpriority={idx === 0 ? 'high' : 'auto'}
+                        class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                      <div
+                        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg-dark/90 via-bg-dark/25 to-transparent"
+                        aria-hidden="true"
+                      ></div>
+                      <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
+                        <div>
+                          <p class="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] text-brand-orange uppercase">
+                            <span>{slide.tag}</span>
+                            <Icon
+                              name="ArrowDownRight"
+                              size={12}
+                              class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                            />
+                          </p>
+                          <p class="mt-0.5 text-xs font-medium text-text-light/95 sm:text-sm">
+                            {slide.caption}
+                          </p>
+                        </div>
+                        <span class="hidden shrink-0 border border-white/20 bg-bg-dark/80 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-text-light uppercase backdrop-blur-sm sm:inline-block">
+                          {slide.badge}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  ))
+                }
+              </div>
+            </a>
+          </div>
 
           <!-- Secondary Architectural Inset (Desktop & Tablet) -->
           <a
             href="#sponsorship"
             data-hero-inset
             aria-label="Corporate Sponsorships Open — view sponsorship details below"
-            class="group mt-4 grid grid-cols-12 items-center gap-4 border border-white/12 bg-surface-dark p-3 transition-colors duration-300 hover:border-brand-orange/60 sm:p-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+            class="group mt-4 grid grid-cols-12 items-center gap-4 border border-white/12 bg-surface-dark/95 p-3 transition-colors duration-300 hover:border-brand-orange/60 sm:p-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
           >
             <div class="col-span-4 overflow-hidden">
               <Image
@@ -192,7 +316,7 @@ import { SUMMIT_INFO } from '../data/summit';
                 width={320}
                 height={200}
                 loading="eager"
-                class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
             </div>
             <div class="col-span-8">
