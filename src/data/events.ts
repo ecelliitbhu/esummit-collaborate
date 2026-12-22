@@ -131,7 +131,7 @@ export const SUMMIT_EXPERIENCES: ExperienceItem[] = [
     title: 'Fireside Chats',
     category: 'Unfiltered Founder Dialogues',
     summary:
-      'Candid conversations on unit economics, distribution, fundraising discipline, and navigating failure—such as Chai with Titan and Campus Fund sessions.',
+      'Candid conversations on unit economics, distribution, fundraising discipline, and navigating failure, such as Chai with Titan and Campus Fund sessions.',
     metrics: [{ value: '1-on-1', label: 'Operator & VC Formats' }],
     highlights: 'Grounded, execution-focused dialogues bridging student ambition with real-world scaling realities.',
     photoKey: 'fireside',
@@ -203,7 +203,7 @@ export const COMPETITIONS_DIRECTORY: CompetitionItem[] = [
     category: 'Pitch & Capital',
     tagline: 'Venture Capital Investment Simulation',
     description:
-      'Puts participants in the shoes of a VC associate—analysing startups, assessing unit economics, and defending investment memos.',
+      'Puts participants in the shoes of a VC associate, analysing startups, assessing unit economics, and defending investment memos.',
   },
   {
     id: 'founders-gambit',

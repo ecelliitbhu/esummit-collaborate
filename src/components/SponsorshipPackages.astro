@@ -48,7 +48,7 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
       <table class="w-full table-fixed border-collapse text-left">
         <thead>
           <tr class="border-b border-white/14 bg-bg-dark">
-            <th scope="col" class="w-[34%] px-2.5 py-3.5 font-display text-[10px] font-bold tracking-[0.12em] text-muted uppercase">
+            <th scope="col" class="w-[29%] px-2 py-3 font-display text-[10px] font-bold tracking-[0.1em] text-muted uppercase">
               Tier
             </th>
             {
@@ -56,19 +56,19 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
                 <th
                   scope="col"
                   class:list={[
-                    'w-[22%] border-l border-white/12 px-1.5 py-3.5 text-center align-top',
+                    'w-[23.66%] border-l border-white/12 px-1 py-3 text-center align-top',
                     tier.featured && 'bg-brand-orange/8',
                   ]}
                 >
                   <span
                     class:list={[
-                      'block font-display text-[10px] font-bold tracking-[0.06em] uppercase',
+                      'block font-display text-[9.5px] font-bold tracking-[0.04em] uppercase min-[390px]:text-[10px]',
                       tier.featured ? 'text-brand-orange' : 'text-text-light',
                     ]}
                   >
                     {tier.name.replace(' Sponsor', '')}
                   </span>
-                  <span class="mt-1 block tabular-nums-display text-[11px] font-bold text-text-light">
+                  <span class="mt-1 block tabular-nums-display text-[10px] font-bold whitespace-nowrap text-text-light min-[390px]:text-[11px]">
                     {tier.price}
                   </span>
                 </th>
@@ -161,14 +161,14 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
             ))
           }
           <tr class="bg-bg-dark/60">
-            <th scope="row" class="px-2.5 py-3 font-display text-[10px] font-bold tracking-[0.08em] text-muted uppercase">
+            <th scope="row" class="px-2 py-2.5 font-display text-[10px] font-bold tracking-[0.06em] text-muted uppercase">
               Enquire
             </th>
             {
               SPONSORSHIP_TIERS.map((tier) => (
                 <td
                   class:list={[
-                    'border-l border-white/10 px-1.5 py-3 text-center align-middle',
+                    'border-l border-white/10 px-1 py-2.5 text-center align-middle',
                     tier.featured && 'bg-brand-orange/[0.04]',
                   ]}
                 >
@@ -176,8 +176,10 @@ import { SPONSORSHIP_TIERS } from '../data/sponsorship';
                     href="#contact-form"
                     data-select-tier={`${tier.name} (${tier.price})`}
                     class:list={[
-                      'inline-flex w-full items-center justify-center rounded-sm px-1.5 py-2 text-[10px] font-bold uppercase',
-                      tier.featured ? 'btn-primary' : 'btn-secondary-dark',
+                      'inline-flex min-h-[36px] w-full items-center justify-center rounded-sm px-1 py-1.5 font-display text-[9.5px] font-bold tracking-[0.03em] uppercase transition-colors min-[390px]:text-[10px]',
+                      tier.featured
+                        ? 'bg-brand-orange text-bg-dark hover:bg-brand-orange-hover'
+                        : 'border border-white/24 text-text-light hover:border-brand-orange',
                     ]}
                   >
                     Enquire

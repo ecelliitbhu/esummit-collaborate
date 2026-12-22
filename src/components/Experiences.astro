@@ -72,10 +72,10 @@ const mobilePhotos = {
                   {item.title}
                 </h3>
 
-                <div class="mt-2.5 grid grid-cols-1 gap-2 border-t border-black/10 pt-2.5 sm:grid-cols-2">
+                <div data-stat-group class="mt-2.5 grid grid-cols-1 gap-2 border-t border-black/10 pt-2.5 sm:grid-cols-2">
                   {primaryMetrics.map((m) => (
-                    <div>
-                      <p class="tabular-nums-display text-base font-bold leading-none text-text-dark sm:text-lg">
+                    <div data-stat-card>
+                      <p data-stat-number class="tabular-nums-display text-base font-bold leading-none text-text-dark sm:text-lg">
                         {m.value}
                       </p>
                       <p class="mt-0.5 text-[10px] leading-tight text-muted-dark">{m.label}</p>
@@ -116,7 +116,7 @@ const mobilePhotos = {
     <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
       <!-- Million Dollar Pitch -->
       <article class="flex flex-col justify-between border border-black/12 bg-surface-light lg:col-span-7">
-        <div class="grid grid-cols-1 sm:grid-cols-12">
+        <div class="grid h-full grid-cols-1 sm:grid-cols-12">
           <div class="overflow-hidden sm:col-span-5" data-clip-reveal>
             <Image
               src={mdpPhoto}
@@ -138,11 +138,11 @@ const mobilePhotos = {
               <p class="mt-3 text-sm leading-relaxed text-text-dark/80">{mdp.summary}</p>
               <p class="mt-3 text-xs text-muted-dark">{mdp.highlights}</p>
             </div>
-            <div class="mt-6 grid grid-cols-2 gap-4 border-t border-black/10 pt-5 sm:grid-cols-4">
+            <div data-stat-group class="mt-6 grid grid-cols-2 gap-4 border-t border-black/10 pt-5 sm:grid-cols-4">
               {
                 mdp.metrics.map((m) => (
-                  <div>
-                    <p class="tabular-nums-display text-xl font-bold text-text-dark sm:text-2xl">
+                  <div data-stat-card>
+                    <p data-stat-number class="tabular-nums-display text-xl font-bold text-text-dark sm:text-2xl">
                       {m.value}
                     </p>
                     <p class="mt-0.5 text-[11px] leading-tight text-muted-dark">{m.label}</p>
@@ -179,11 +179,11 @@ const mobilePhotos = {
           <p class="mt-2 text-xs text-muted">{junction.highlights}</p>
         </div>
 
-        <div class="mt-6 grid grid-cols-2 gap-4 border-t border-white/12 pt-5">
+        <div data-stat-group class="mt-6 grid grid-cols-2 gap-4 border-t border-white/12 pt-5">
           {
             junction.metrics.map((m) => (
-              <div>
-                <p class="tabular-nums-display text-2xl font-bold text-brand-orange">{m.value}</p>
+              <div data-stat-card>
+                <p data-stat-number class="tabular-nums-display text-2xl font-bold text-brand-orange">{m.value}</p>
                 <p class="mt-0.5 text-[11px] text-text-light/75">{m.label}</p>
               </div>
             ))
@@ -215,11 +215,11 @@ const mobilePhotos = {
           <p class="mt-2 text-xs text-muted-dark">{vcScout.highlights}</p>
         </div>
 
-        <div class="mt-6 grid grid-cols-3 gap-3 border-t border-black/10 pt-5">
+        <div data-stat-group class="mt-6 grid grid-cols-3 gap-3 border-t border-black/10 pt-5">
           {
             vcScout.metrics.map((m) => (
-              <div>
-                <p class="tabular-nums-display text-xl font-bold text-text-dark sm:text-2xl">
+              <div data-stat-card>
+                <p data-stat-number class="tabular-nums-display text-xl font-bold text-text-dark sm:text-2xl">
                   {m.value}
                 </p>
                 <p class="mt-0.5 text-[11px] leading-tight text-muted-dark">{m.label}</p>
@@ -238,9 +238,9 @@ const mobilePhotos = {
                 src={expoStallsPhoto}
                 alt="Founders demonstrating products at Rajputana Ground Startup Showcase"
                 width={520}
-                height={320}
+                height={390}
                 loading="lazy"
-                class="aspect-[16/10] w-full object-cover"
+                class="aspect-[4/3] w-full object-cover"
               />
             </div>
             <div class="overflow-hidden border border-black/10">
@@ -248,37 +248,42 @@ const mobilePhotos = {
                 src={expoJaguarPhoto}
                 alt="Automotive showcase at E-Summit Startup Expo on campus"
                 width={520}
-                height={320}
+                height={390}
                 loading="lazy"
-                class="aspect-[16/10] w-full object-cover"
+                class="aspect-[4/3] w-full object-cover"
               />
             </div>
           </div>
 
-          <div class="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p class="text-[11px] font-semibold tracking-[0.15em] text-brand-orange uppercase">
-                {expo.category}
-              </p>
-              <h3 class="mt-1.5 font-display text-2xl font-bold text-text-dark sm:text-3xl">
-                {expo.title}
-              </h3>
-            </div>
-            <div class="flex gap-6">
-              {
-                expo.metrics.map((m) => (
-                  <div>
-                    <p class="tabular-nums-display text-2xl font-bold text-brand-orange">
-                      {m.value}
-                    </p>
-                    <p class="text-[11px] text-muted-dark">{m.label}</p>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
+          <p class="mt-6 text-[11px] font-semibold tracking-[0.15em] text-brand-orange uppercase">
+            {expo.category}
+          </p>
+          <h3 class="mt-1.5 font-display text-2xl font-bold text-text-dark sm:text-3xl">
+            {expo.title}
+          </h3>
           <p class="mt-3 text-sm leading-relaxed text-text-dark/80">{expo.summary}</p>
           <p class="mt-2 text-xs text-muted-dark">{expo.highlights}</p>
+        </div>
+
+        <div data-stat-group class="mt-6 grid grid-cols-2 gap-4 border-t border-black/10 pt-5 sm:grid-cols-4">
+          {
+            expo.metrics.map((m) => (
+              <div data-stat-card>
+                <p data-stat-number class="tabular-nums-display text-xl font-bold text-brand-orange sm:text-2xl">
+                  {m.value}
+                </p>
+                <p class="mt-0.5 text-[11px] leading-tight text-muted-dark">{m.label}</p>
+              </div>
+            ))
+          }
+          <div data-stat-card>
+            <p class="font-display text-xl font-bold text-text-dark sm:text-2xl">Live Demos</p>
+            <p class="mt-0.5 text-[11px] leading-tight text-muted-dark">Product &amp; Automotive</p>
+          </div>
+          <div data-stat-card>
+            <p class="font-display text-xl font-bold text-text-dark sm:text-2xl">Campus Hub</p>
+            <p class="mt-0.5 text-[11px] leading-tight text-muted-dark">Rajputana Ground</p>
+          </div>
         </div>
       </article>
     </div>
@@ -286,7 +291,7 @@ const mobilePhotos = {
     <!-- Row 3: Executive & Mainstage Formats (Asymmetric 4-Item Strip) -->
     <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-12">
       <!-- Cruise Networking Dinner (Wider Feature) -->
-      <article class="overflow-hidden border border-black/12 bg-surface-light lg:col-span-5">
+      <article class="flex flex-col overflow-hidden border border-black/12 bg-surface-light lg:col-span-5">
         <div class="overflow-hidden" data-clip-reveal>
           <Image
             src={cruisePhoto}
@@ -297,17 +302,22 @@ const mobilePhotos = {
             class="aspect-[16/9] w-full object-cover"
           />
         </div>
-        <div class="p-6">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold tracking-[0.14em] text-brand-orange uppercase">
-              {cruise.category}
-            </span>
-            <span class="border border-black/15 px-2 py-0.5 text-[10px] font-semibold uppercase">
-              Boat Event
-            </span>
+        <div class="flex flex-1 flex-col justify-between p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold tracking-[0.14em] text-brand-orange uppercase">
+                {cruise.category}
+              </span>
+              <span class="border border-black/15 px-2 py-0.5 text-[10px] font-semibold uppercase">
+                Boat Event
+              </span>
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold text-text-dark">{cruise.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-text-dark/78">{cruise.summary}</p>
           </div>
-          <h3 class="mt-2 font-display text-xl font-bold text-text-dark">{cruise.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-text-dark/78">{cruise.summary}</p>
+          <p class="mt-4 border-t border-black/10 pt-3 font-display text-xs font-semibold text-text-dark">
+            Title &amp; Co-Title Boat Association · Ganges Cruise
+          </p>
         </div>
       </article>
 
